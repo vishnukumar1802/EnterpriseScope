@@ -1,0 +1,53 @@
+{% load static es_tags %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta.short }} Report · EnterpriseScope</title>
+  <link href="{% static 'core/vendor/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/style.css' %}" rel="stylesheet">
+  <style> body { background: #fff; } .sheet { max-width: 900px; margin: 0 auto; padding: 32px 24px; } h2 { font-size: 15px; font-weight: 700; margin: 26px 0 10px; } </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="d-flex gap-2 mb-4 no-print">
+    <a href="{% url 'reports' %}" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    <button onclick="window.print()" class="btn btn-primary ms-auto"><i class="bi bi-printer me-1"></i>Print / Save as PDF</button>
+  </div>
+  <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+    <span class="brand-mark"><i class="bi bi-radar"></i></span>
+    <div><div class="fw-bold fs-4" style="letter-spacing:-.02em">{{ meta.name }} Report</div>
+      <div class="text-muted" style="font-size:12.5px">EnterpriseScope · Demo Organisation · generated {{ generated|date:"d M Y, H:i" }} by {{ user.username }}</div></div>
+    <span class="risk risk-{{ data.risk.level }} ms-auto fs-6">{{ data.risk.level }} risk · {{ data.risk.score }}/100</span>
+  </div>
+
+  <h2>1. Dataset</h2>
+  <p class="mb-0">{{ result.dataset.name }} — {{ result.dataset.report.rows_in }} rows uploaded, {{ result.dataset.report.duplicates_removed }} duplicates removed,
+    {{ result.dataset.report.missing_filled }} missing values filled, {{ result.dataset.report.invalid_removed }} invalid rows removed,
+    <b>{{ result.dataset.rows }}</b> clean rows analysed.</p>
+
+  <h2>2. Key figures</h2>
+  <table class="table-x" style="border:1px solid var(--border);border-radius:10px"><tbody>
+    {% for k in data.kpis %}<tr><td class="text-muted">{{ k.label }}</td><td class="fw-600 text-dark">{{ k.value }}</td><td class="text-muted">{{ k.sub }}</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>3. AI findings</h2>
+  <ul>{% for i in data.insights %}<li class="mb-1">{{ i }}</li>{% endfor %}</ul>
+
+  <h2>4. Risk alerts ({{ alerts|length }})</h2>
+  {% for a in alerts %}
+    <div class="mb-2 p-2 rounded-3" style="border:1px solid var(--border)"><span class="risk risk-{{ a.level }} me-2">{{ a.level }}</span><b>{{ a.title }}</b>
+      <div class="text-muted mt-1" style="font-size:13px">{{ a.message }} <i>({{ a.evidence }})</i></div></div>
+  {% empty %}<p class="text-muted">No open alerts.</p>{% endfor %}
+
+  <h2>5. Model</h2>
+  <p class="mb-1"><b>{{ data.model.name }}</b> — {{ data.model.task }}. Trained on {{ data.model.trained_on }}, tested on {{ data.model.tested_on }}.</p>
+  <p>{% for k, v in data.model.metrics.items %}{% if v is not None %}<span class="pill me-1 mb-1">{{ k|metric_label }}: {{ v }}</span>{% endif %}{% endfor %}</p>
+
+  <h2>6. Risk breakdown</h2>
+  <p>Assessed {{ data.risk_items_label }}: <span class="risk risk-High">{{ data.risk.counts.High }} High</span> <span class="risk risk-Medium">{{ data.risk.counts.Medium }} Medium</span> <span class="risk risk-Low">{{ data.risk.counts.Low }} Low</span></p>
+
+  <p class="text-muted mt-4 pt-3 border-top" style="font-size:11.5px">Predictions are estimates based on historical patterns, not guarantees. Full row-level results are available as CSV from the Reports page.</p>
+</div>
+</body>
+</html>

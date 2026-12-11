@@ -1,0 +1,104 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Model Performance{% endblock %}
+{% block page_title %}Model Performance{% endblock %}
+{% block page_sub %}How accurate each AI model is, tested on data it never saw during training{% endblock %}
+{% block content %}
+<div class="card-x mb-3 p-3 d-flex gap-3 align-items-start">
+  <div class="kpi-icon tone-blue" style="width:38px;height:38px;font-size:16px"><i class="bi bi-info-circle"></i></div>
+  <div style="font-size:13.5px">Every model is checked on <b>held-out data</b>. The HR model is tested on 20% of employees it was not trained on;
+    the forecasts hide the <b>last 3 months</b>, predict them, and compare with what really happened.
+    Use <b>Retrain</b> after the underlying data changes.</div>
+</div>
+
+{% for row in rows %}
+<div class="card-x mb-3">
+  <div class="card-head flex-wrap">
+    <div class="kpi-icon tone-violet" style="width:36px;height:36px;font-size:16px"><i class="bi bi-{{ row.icon }}"></i></div>
+    <div><h3 class="card-title">{{ row.name }}</h3>
+      <div class="card-sub">{% if row.model %}{{ row.model.task }} · algorithm: <b>{{ row.model.name }}</b> · trained on {{ row.model.trained_on }}, tested on {{ row.model.tested_on }}{% else %}No analysed dataset yet{% endif %}</div></div>
+    {% if row.result %}
+    <div class="actions">
+      <span class="text-muted" style="font-size:12px">Last trained {{ row.result.created_at|timesince }} ago</span>
+      <form method="post" action="{% url 'dataset_activate' row.result.dataset.pk %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'model_performance' %}">
+        <button class="btn btn-sm btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Retrain</button></form>
+    </div>
+    {% endif %}
+  </div>
+  {% if row.model %}
+  <div class="card-body">
+    <div class="row g-2 mb-3">
+      {% for k, v in row.model.metrics.items %}{% if v is not None %}
+      <div class="col-6 col-md-4 col-xl-2">
+        <div class="p-2 rounded-3 h-100" style="background:var(--surface-2);border:1px solid var(--border)">
+          <div class="text-muted" style="font-size:11.5px">{{ k|metric_label }}</div>
+          <div class="fw-bold" style="font-size:18px">{% if "units" in k %}{{ v }} units{% elif k == "mape" or k == "anomaly_rate" or k == "forecast_accuracy" or k == "accuracy" or k == "precision" or k == "recall" %}{{ v|pct100 }}{% else %}{{ v }}{% endif %}</div>
+        </div>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+
+    {% if row.key == "hr" %}
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="small-caps mb-2">Confusion matrix (test employees)</div>
+        {% with cm=row.model.confusion %}{% if cm %}
+        <table class="table-x text-center">
+          <thead><tr><th></th><th class="text-center">Predicted: stays</th><th class="text-center">Predicted: leaves</th></tr></thead>
+          <tbody>
+            <tr><th>Actually stayed</th><td class="fw-bold" style="background:var(--green-soft)">{{ cm.0.0 }}<div class="text-muted fw-normal" style="font-size:11px">correct</div></td><td class="fw-bold" style="background:var(--amber-soft)">{{ cm.0.1 }}<div class="text-muted fw-normal" style="font-size:11px">false alarm</div></td></tr>
+            <tr><th>Actually left</th><td class="fw-bold" style="background:var(--red-soft)">{{ cm.1.0 }}<div class="text-muted fw-normal" style="font-size:11px">missed</div></td><td class="fw-bold" style="background:var(--green-soft)">{{ cm.1.1 }}<div class="text-muted fw-normal" style="font-size:11px">caught</div></td></tr>
+          </tbody></table>
+        {% endif %}{% endwith %}
+      </div>
+      <div class="col-lg-4"><div class="small-caps mb-2">ROC curve</div><div class="chart-box sm"><canvas id="rocChart"></canvas></div></div>
+      <div class="col-lg-4">
+        <div class="small-caps mb-2">Algorithm comparison</div>
+        <table class="table-x"><thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">F1</th><th class="num">ROC-AUC</th></tr></thead>
+          <tbody>{% for c in row.model.comparison %}<tr><td>{{ c.model }}{% if c.model == row.model.name %} <i class="bi bi-trophy-fill text-warning" title="Selected"></i>{% endif %}</td>
+            <td class="num">{{ c.accuracy|pct100 }}</td><td class="num">{{ c.f1 }}</td><td class="num">{{ c.roc_auc }}</td></tr>{% endfor %}</tbody></table>
+        <p class="text-muted mt-2 mb-0" style="font-size:12px">The model with the best F1-score is selected automatically.</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="row g-3">
+      <div class="col-lg-8"><div class="small-caps mb-2">Last 3 months: actual vs predicted (held out)</div><div class="chart-box sm"><canvas id="hold_{{ row.key }}"></canvas></div></div>
+      <div class="col-lg-4 d-flex align-items-center">
+        <p class="text-muted mb-0" style="font-size:13px">
+          {% if row.key == "inventory" %}The Random Forest forecast error is compared with a naive “same as last month” guess. A lower error means the model adds real value.
+          {% else %}The model was trained without the last 3 months, then asked to predict them. The closer the bars, the more reliable the forecast.{% endif %}
+        </p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% empty %}
+<div class="card-x empty"><div class="fw-600">No departments available for your role.</div></div>
+{% endfor %}
+{{ chart_data|json_script:"modelData" }}
+{% endblock %}
+{% block scripts %}
+<script>
+  const m = ES.data("modelData") || {};
+  if (m.hr && m.hr.roc && window.Chart) {
+    // ROC curve on true numeric axes: x = false-alarm rate, y = share of leavers caught
+    new Chart(document.getElementById("rocChart"), {
+      type: "line",
+      data: { datasets: [
+        { label: "Model", data: m.hr.roc.fpr.map((x, i) => ({ x, y: m.hr.roc.tpr[i] })), borderColor: ES.C.blue, backgroundColor: "rgba(37,99,235,.10)", fill: true, pointRadius: 0, borderWidth: 2.2, tension: 0 },
+        { label: "Random guess", data: [{ x: 0, y: 0 }, { x: 1, y: 1 }], borderColor: "#cbd5e1", borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }] },
+      options: { parsing: true, scales: {
+        x: { type: "linear", min: 0, max: 1, title: { display: true, text: "False-alarm rate" }, grid: { color: ES.C.grid } },
+        y: { min: 0, max: 1, title: { display: true, text: "Leavers caught" }, grid: { color: ES.C.grid } } } },
+    });
+  }
+  ["finance", "sales", "inventory"].forEach(k => {
+    const h = m[k] && m[k].holdout; if (!h) return;
+    const ds = [{ label: "Actual", data: h.actual, color: ES.C.blue }, { label: "AI prediction", data: h.predicted, color: ES.C.violet }];
+    if (h.naive) ds.push({ label: "Naive guess", data: h.naive, color: "#cbd5e1" });
+    ES.bar("hold_" + k, h.labels, ds, k === "inventory" ? "num" : "inr");
+  });
+</script>
+{% endblock %}

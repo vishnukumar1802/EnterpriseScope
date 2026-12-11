@@ -1,0 +1,64 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Sales Analysis{% endblock %}
+{% block page_title %}Sales Analysis{% endblock %}
+{% block page_sub %}Revenue trend, future sales forecast and declining products or regions{% endblock %}
+{% block content %}
+{% include "core/partials/dept_top.html" %}
+{% if data %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Revenue trend &amp; sales forecast</h3><div class="card-sub">Monthly revenue with the AI's expected trend and next 3 months</div></div></div>
+    <div class="card-body"><div class="chart-box lg"><canvas id="fcChart"></canvas></div></div></div></div>
+  <div class="col-xl-4">{% include "core/partials/insights.html" with insights=data.insights techniques=meta.techniques %}</div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">Revenue by region</h3></div>
+    <div class="card-body"><div class="chart-box"><canvas id="regionChart"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">Revenue by category</h3></div>
+    <div class="card-body"><div class="chart-box"><canvas id="catChart"></canvas></div></div></div></div>
+  <div class="col-lg-4"><div class="card-x h-100"><div class="card-head"><div><h3 class="card-title">Product line momentum</h3><div class="card-sub">Last 3 months vs previous 3 months</div></div></div>
+    <div class="card-body"><div class="chart-box"><canvas id="changeChart"></canvas></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Decline detection</h3><div class="card-sub">Every product line and region ranked by recent change</div></div></div>
+    <div class="table-wrap scroll mt-3"><table class="table-x">
+      <thead><tr><th>Name</th><th>Type</th><th class="num">Previous 3 mo</th><th class="num">Last 3 mo</th><th class="num">Change</th><th>Trend (8 mo)</th><th>Risk</th></tr></thead>
+      <tbody>{% for r in data.table %}<tr><td class="fw-600 text-dark">{{ r.name }}</td><td class="text-nowrap">{% if r.type == "Region" %}Region{% else %}Product{% endif %}</td>
+        <td class="num">{{ r.before }}</td><td class="num">{{ r.recent }}</td>
+        <td class="num fw-600" data-style-color="{% if r.change < 0 %}var(--red){% else %}var(--green){% endif %}">{% if r.change > 0 %}+{% endif %}{{ r.change }}%</td>
+        <td><canvas class="spark" width="110" height="28" data-values="{{ r.spark|join:',' }}" data-color="{{ r.level|risk_color }}"></canvas></td>
+        <td><span class="risk risk-{{ r.level }}">{{ r.level }}</span></td></tr>{% endfor %}</tbody></table></div>
+  </div></div>
+  <div class="col-xl-4 stack">{% include "core/partials/model.html" with model=data.model %}
+    {% if data.unusual %}<div class="card-x mt-3"><div class="card-head"><h3 class="card-title">Unusual months</h3></div><div class="card-body pt-2">
+      {% for u in data.unusual %}<div class="d-flex justify-content-between py-2 {% if not forloop.last %}border-bottom{% endif %}"><span class="fw-600">{{ u.month }}</span><span class="text-muted">{{ u.actual }} vs expected {{ u.expected }}</span><span class="fw-600" data-style-color="{% if u.diff < 0 %}var(--red){% else %}var(--green){% endif %}">{% if u.diff > 0 %}+{% endif %}{{ u.diff }}%</span></div>{% endfor %}
+    </div></div>{% endif %}
+  </div>
+</div>
+{% include "core/partials/dept_alerts.html" %}
+{{ data.charts|json_script:"charts" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const c = ES.data("charts");
+  if (c) {
+    ES.forecast("fcChart", c.forecast, "inr", "Revenue");
+    if (c.region) ES.bar("regionChart", c.region.labels, [{ label: "Revenue", data: c.region.values, color: ES.C.blue }], "inr");
+    if (c.category) ES.donut("catChart", c.category.labels, c.category.values, null, "inr");
+    ES.bar("changeChart", c.change.labels, [{ label: "Change %", data: c.change.values,
+      backgroundColor: c.change.values.map(v => v <= -20 ? ES.C.red : v <= -8 ? ES.C.amber : ES.C.green) }], "pct", { horizontal: true, thick: 16, zero: false });
+  }
+  // tiny sparklines in the table
+  document.querySelectorAll("canvas.spark").forEach(cv => {
+    const v = cv.dataset.values.split(",").map(Number), ctx = cv.getContext("2d");
+    const mx = Math.max(...v), mn = Math.min(...v), w = cv.width, h = cv.height;
+    ctx.strokeStyle = cv.dataset.color; ctx.lineWidth = 1.8; ctx.beginPath();
+    v.forEach((y, i) => { const px = i / (v.length - 1) * (w - 4) + 2, py = h - 3 - ((y - mn) / ((mx - mn) || 1)) * (h - 6); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.stroke();
+  });
+</script>
+{% endblock %}

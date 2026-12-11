@@ -1,0 +1,19 @@
+# Python environment and caches (rebuilt automatically by START.bat / Python)
+.venv/
+__pycache__/
+*.pyc
+
+# Local data (rebuilt with: python manage.py setup_demo)
+db.sqlite3
+media/
+
+# Per-installation secret key (created automatically on first run)
+.secret_key
+
+# Tool / editor settings
+.claude/
+.vscode/
+.idea/
+
+# Review documents are kept separately from the code
+Review 1/

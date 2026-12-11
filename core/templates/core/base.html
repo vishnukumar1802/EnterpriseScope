@@ -1,0 +1,78 @@
+{% load static es_tags %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · EnterpriseScope</title>
+  <link href="{% static 'core/vendor/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/style.css' %}" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+  <!-- ============================== SIDEBAR -->
+  <aside class="sidebar">
+    <a href="{% url 'overview' %}" class="brand">
+      <span class="brand-mark"><i class="bi bi-radar"></i></span>
+      <span><span class="brand-name d-block text-dark">EnterpriseScope</span><span class="brand-sub">AI Risk Intelligence</span></span>
+    </a>
+    <nav class="nav-section">
+      <div class="nav-label">Main</div>
+      <a href="{% url 'overview' %}" class="nav-item {% if request.resolver_match.url_name == 'overview' %}active{% endif %}"><i class="bi bi-grid-1x2"></i>Overview</a>
+      <div class="nav-label">Analytics</div>
+      {% for d in nav_departments %}
+        <a href="{% url 'department' d.key %}" class="nav-item {% if request.resolver_match.kwargs.dept == d.key and request.resolver_match.url_name == 'department' %}active{% endif %}"><i class="bi bi-{{ d.icon }}"></i>{{ d.name }}</a>
+      {% endfor %}
+      <a href="{% url 'model_performance' %}" class="nav-item {% if request.resolver_match.url_name == 'model_performance' %}active{% endif %}"><i class="bi bi-cpu"></i>Model Performance</a>
+      <div class="nav-label">Manage</div>
+      <a href="{% url 'datasets' %}" class="nav-item {% if 'dataset' in request.resolver_match.url_name %}active{% endif %}"><i class="bi bi-database"></i>Datasets</a>
+      <a href="{% url 'alerts' %}" class="nav-item {% if request.resolver_match.url_name == 'alerts' %}active{% endif %}"><i class="bi bi-bell"></i>Risk &amp; Alerts{% if open_alert_count %}<span class="nav-badge">{{ open_alert_count }}</span>{% endif %}</a>
+      <a href="{% url 'emails' %}" class="nav-item {% if request.resolver_match.url_name == 'emails' %}active{% endif %}"><i class="bi bi-envelope"></i>Email Alerts</a>
+      <a href="{% url 'reports' %}" class="nav-item {% if 'report' in request.resolver_match.url_name or request.resolver_match.url_name == 'executive_pdf' %}active{% endif %}"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+      {% if is_es_admin and user.is_staff %}<a href="{% url 'admin:auth_user_changelist' %}" class="nav-item"><i class="bi bi-person-gear"></i>User Management</a>{% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="org-card">
+        <span class="avatar" style="width:34px;height:34px;font-size:12px">{{ user|initials }}</span>
+        <div class="flex-grow-1 lh-sm overflow-hidden">
+          <div class="fw-600 text-truncate">{{ user.get_full_name|default:user.username }}</div>
+          <div class="text-muted" style="font-size:12px">{{ role_label }}</div>
+        </div>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button class="btn btn-sm btn-light" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+  <div class="backdrop"></div>
+
+  <!-- ============================== MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="min-w-0">
+        <h1 class="page-title text-truncate">{% block page_title %}Overview{% endblock %}</h1>
+        <div class="page-sub text-truncate">{% block page_sub %}{% endblock %}</div>
+      </div>
+      <div class="topbar-right">
+        <span class="chip hide-sm"><i class="bi bi-buildings"></i>Demo Organisation</span>
+        <span class="chip hide-sm"><i class="bi bi-calendar3"></i>{% now "d M Y" %}</span>
+        <a href="{% url 'alerts' %}" class="icon-btn" title="Open alerts" aria-label="Open alerts"><i class="bi bi-bell"></i>{% if high_alert_count %}<span class="dot">{{ high_alert_count }}</span>{% endif %}</a>
+      </div>
+    </header>
+    <main class="content">
+      {% for m in messages %}
+        <div class="toast-x {% if m.tags == 'error' %}error{% else %}success{% endif %}">
+          <i class="bi {% if m.tags == 'error' %}bi-x-circle{% else %}bi-check-circle{% endif %}"></i><div>{{ m }}</div>
+        </div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="{% static 'core/vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'core/vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'core/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

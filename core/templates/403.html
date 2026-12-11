@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}Access restricted{% endblock %}
+{% block page_title %}Access restricted{% endblock %}
+{% block content %}
+<div class="card-x empty">
+  <div class="ic tone-red"><i class="bi bi-shield-lock"></i></div>
+  <h3 class="fw-bold fs-5">You don't have access to this page</h3>
+  <p class="text-muted mx-auto" style="max-width:460px">{{ exception|default:"Your role does not include this department." }}
+    Ask the administrator to change your role in User Management if you need access.</p>
+  <a href="{% url 'overview' %}" class="btn btn-primary"><i class="bi bi-house me-1"></i>Back to overview</a>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block page_sub %}Download analysis results or open a printable report (save as PDF from the print dialog){% endblock %}
+{% block content %}
+{% if summary and not summary.empty %}
+<!-- ===================================================== AUTO-WRITTEN EXECUTIVE SUMMARY -->
+<div class="card-x mb-3">
+  <div class="card-head flex-wrap">
+    <div class="kpi-icon tone-violet" style="width:38px;height:38px;font-size:16px"><i class="bi bi-journal-text"></i></div>
+    <div><h3 class="card-title">Executive Summary</h3><div class="card-sub">Written automatically from the latest analysis · {{ summary.generated|date:"d M Y, H:i" }}</div></div>
+    <div class="actions"><a href="{% url 'executive_pdf' %}" target="_blank" class="btn btn-primary btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</a></div>
+  </div>
+  <div class="card-body">
+    <div class="d-flex gap-3 align-items-start mb-3">
+      <span class="risk risk-{{ summary.level }} fs-6">{{ summary.level }} · {{ summary.index|floatformat:0 }}/100</span>
+      <p class="mb-0" style="font-size:14.5px;line-height:1.55">{{ summary.headline }}</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        {% if summary.changes %}<div class="small-caps mb-2">What changed</div>
+          <ul style="font-size:13.5px;line-height:1.6">{% for c in summary.changes %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+        {% if summary.cross %}<div class="small-caps mb-2">Cross-department</div>
+          <ul class="mb-0" style="font-size:13.5px;line-height:1.6">{% for c in summary.cross %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-lg-6">
+        <div class="small-caps mb-2">Recommended actions</div>
+        <table class="table-x"><tbody>{% for a in summary.actions %}
+          <tr><td><span class="risk risk-{{ a.level }}">{{ a.level }}</span></td><td><div class="fw-600 text-dark" style="font-size:13px">{{ a.dept }}: {{ a.title }}</div>
+            <div class="text-muted" style="font-size:12.5px">{{ a.action }}</div></td></tr>{% empty %}<tr><td class="text-muted">No open alerts.</td></tr>{% endfor %}</tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+<div class="row g-3">
+  {% for r in rows %}
+  <div class="col-md-6">
+    <div class="card-x h-100">
+      <div class="card-head">
+        <div class="kpi-icon tone-blue" style="width:38px;height:38px;font-size:16px"><i class="bi bi-{{ r.icon }}"></i></div>
+        <div><h3 class="card-title">{{ r.short }} report</h3><div class="card-sub">{{ r.name }}</div></div>
+        {% if r.result %}<span class="risk risk-{{ r.result.risk_level }} ms-auto">{{ r.result.risk_level }} · {{ r.result.risk_score|floatformat:0 }}</span>{% endif %}
+      </div>
+      <div class="card-body">
+        {% if r.result %}
+          <div class="text-muted mb-3" style="font-size:12.5px"><i class="bi bi-database me-1"></i>{{ r.result.dataset.name }} · analysed {{ r.result.created_at|date:"d M Y, H:i" }}</div>
+          <ul class="mb-3" style="font-size:13px;line-height:1.6">{% for i in r.result.data.insights|slice:":3" %}<li>{{ i }}</li>{% endfor %}</ul>
+          <div class="d-flex gap-2">
+            <a href="{% url 'report_print' r.key %}" class="btn btn-primary btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i>Printable report</a>
+            <a href="{% url 'report_export' r.key %}" class="btn btn-light btn-sm"><i class="bi bi-filetype-csv me-1"></i>Download results (CSV)</a>
+          </div>
+        {% else %}
+          <p class="text-muted">No analysed dataset yet.</p>
+          <a href="{% url 'datasets' %}?dept={{ r.key }}" class="btn btn-light btn-sm">Upload {{ r.short }} data</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

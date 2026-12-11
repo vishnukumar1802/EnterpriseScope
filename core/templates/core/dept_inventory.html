@@ -1,0 +1,100 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Inventory Analysis{% endblock %}
+{% block page_title %}Inventory Analysis{% endblock %}
+{% block page_sub %}Demand forecast, stock shortage prediction and replenishment planning{% endblock %}
+{% block content %}
+{% include "core/partials/dept_top.html" %}
+{% if data %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Total demand: actual vs forecast</h3><div class="card-sub">Units sold per month across all products, with next month's AI forecast</div></div></div>
+    <div class="card-body"><div class="chart-box lg"><canvas id="demandChart"></canvas></div></div></div></div>
+  <div class="col-xl-4">{% include "core/partials/insights.html" with insights=data.insights techniques=meta.techniques %}</div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Days of stock left vs supplier lead time</h3><div class="card-sub">A product is at risk when its stock runs out before a new delivery can arrive</div></div></div>
+    <div class="card-body"><div class="chart-box" data-style-height="{% widthratio data.table|length 1 22 %}px" style="min-height:280px"><canvas id="coverChart"></canvas></div></div></div></div>
+  <div class="col-lg-5">{% include "core/partials/model.html" with model=data.model %}</div>
+</div>
+
+<div class="card-x mb-3">
+  <div class="card-head"><div><h3 class="card-title">Replenishment summary</h3><div class="card-sub">Most urgent first · suggested order covers lead time + 30 days + safety stock</div></div>
+    <div class="actions"><a href="{% url 'report_export' 'inventory' %}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>Export order list</a></div></div>
+  <div class="table-wrap scroll mt-3"><table class="table-x">
+    <thead><tr><th>Product</th><th>Category</th><th>Warehouse</th><th class="num">Stock</th><th class="num">Last month</th><th class="num">Forecast</th><th class="num">Days left</th><th class="num">Lead time</th><th>Runs out</th><th class="num">Suggested order</th><th>Risk</th></tr></thead>
+    <tbody>{% for r in data.table %}<tr>
+      <td class="text-nowrap"><div class="fw-600 text-dark">{{ r.name }}</div><div class="text-muted" style="font-size:12px">{{ r.id }}{% if r.spike %} · <span style="color:var(--amber)"><i class="bi bi-lightning-charge-fill"></i>demand spike</span>{% endif %}</div></td>
+      <td>{{ r.category }}</td><td>{{ r.warehouse }}</td><td class="num">{{ r.stock_fmt }}</td><td class="num">{{ r.last_demand }}</td><td class="num fw-600 text-dark">{{ r.forecast }}</td>
+      <td class="num fw-600" data-style-color="{{ r.level|risk_color }}">{{ r.cover }}</td><td class="num">{{ r.lead }} d</td><td class="text-nowrap">{{ r.stockout }}</td>
+      <td class="num">{% if r.reorder %}<b>{{ r.reorder }}</b> units{% else %}<span class="text-muted">—</span>{% endif %}</td>
+      <td><span class="risk risk-{{ r.level }}">{{ r.level }}</span></td></tr>{% endfor %}</tbody></table></div>
+</div>
+<!-- ===================================================== REORDER WHAT-IF -->
+<div class="card-x mb-3">
+  <div class="card-head">
+    <div class="kpi-icon tone-violet" style="width:34px;height:34px;font-size:15px"><i class="bi bi-sliders"></i></div>
+    <div><h3 class="card-title">Reorder what-if</h3><div class="card-sub">Test an order quantity and delivery time before raising a purchase order</div></div>
+  </div>
+  <div class="row g-3 card-body">
+    <div class="col-lg-5">
+      <label class="form-label" for="invProd">Product</label>
+      <select id="invProd" class="form-select mb-3">{% for r in data.table %}<option value="{{ forloop.counter0 }}">{{ r.name }} ({{ r.level }} risk)</option>{% endfor %}</select>
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label" for="invQty">Order quantity (units)</label><input type="number" class="form-control" id="invQty" min="0" step="10"></div>
+        <div class="col-6"><label class="form-label" for="invDays">Delivery in (days)</label><input type="number" class="form-control" id="invDays" min="0" max="120" step="1"></div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="row g-2 text-center mb-2">
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">Stock lasts</div><div class="fw-bold fs-5" id="invLasts">—</div></div></div>
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">Days with no stock</div><div class="fw-bold fs-5" id="invGap">—</div></div></div>
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">Cover after delivery</div><div class="fw-bold fs-5" id="invAfter">—</div></div></div>
+      </div>
+      <p class="mb-0" id="invNote" style="font-size:13.5px"></p>
+      <p class="text-muted mt-1 mb-0" style="font-size:12px">Uses the AI demand forecast for next month (daily demand = forecast ÷ 30).</p>
+    </div>
+  </div>
+</div>
+{% include "core/partials/dept_alerts.html" %}
+{{ data.charts|json_script:"charts" }}
+{{ data.table|json_script:"invData" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const c = ES.data("charts");
+  if (c) {
+    const d = c.demand, n = d.labels.length;
+    ES.line("demandChart", d.labels.concat([d.future_label]), [
+      { label: "Actual demand", data: d.actual.concat([null]), color: ES.C.blue, fill: true },
+      { label: "AI forecast", data: Array(n - 1).fill(null).concat([d.actual[n - 1], d.future]), color: ES.C.violet, borderDash: [6, 5], pointRadius: (x) => x.dataIndex === n ? 5 : 0, pointBackgroundColor: ES.C.violet },
+    ], "num", { xTicks: 9 });
+    ES.bar("coverChart", c.cover.labels, [
+      { label: "Days of stock left", data: c.cover.cover.map(v => Math.min(v, 120)), backgroundColor: c.cover.cover.map((v, i) => v < c.cover.lead[i] ? ES.C.red : v < c.cover.lead[i] + 10 ? ES.C.amber : ES.C.green) },
+      { label: "Supplier lead time (days)", data: c.cover.lead, color: "#cbd5e1" }], "raw", { horizontal: true, thick: 12 });
+  }
+
+  // ---------------- reorder what-if
+  const inv = ES.data("invData") || [];
+  const pSel = document.getElementById("invProd"), qty = document.getElementById("invQty"), days = document.getElementById("invDays");
+  function loadProduct() {
+    const p = inv[+pSel.value]; if (!p) return;
+    qty.value = p.reorder || Math.round(p.forecast); days.value = p.lead; calc();
+  }
+  function calc() {
+    const p = inv[+pSel.value]; if (!p) return;
+    const daily = Math.max(p.forecast / 30, 0.01), q = Math.max(+qty.value || 0, 0), d = Math.max(+days.value || 0, 0);
+    const lasts = p.stock / daily, gap = Math.max(0, d - lasts);
+    const leftAtDelivery = Math.max(0, p.stock - daily * d), after = (leftAtDelivery + q) / daily;
+    document.getElementById("invLasts").textContent = lasts.toFixed(1) + " d";
+    const g = document.getElementById("invGap"); g.textContent = gap.toFixed(1) + " d"; g.style.color = gap > 0 ? ES.C.red : ES.C.green;
+    const a = document.getElementById("invAfter"); a.textContent = after.toFixed(0) + " d"; a.style.color = after < 30 ? ES.C.amber : ES.C.green;
+    document.getElementById("invNote").textContent = gap > 0
+      ? `Stock runs out ${gap.toFixed(1)} days before this delivery arrives: about ${Math.round(gap * daily)} units of demand could be lost. Order sooner or choose a faster supplier.`
+      : `No stock-out: this order arrives in time and then covers about ${after.toFixed(0)} days of demand.`;
+  }
+  if (pSel) { pSel.addEventListener("change", loadProduct); qty.addEventListener("input", calc); days.addEventListener("input", calc); loadProduct(); }
+</script>
+{% endblock %}

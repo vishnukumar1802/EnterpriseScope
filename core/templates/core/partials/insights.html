@@ -1,0 +1,19 @@
+<div class="card-x insights h-100">
+  <div class="card-head">
+    <span class="ai-badge"><i class="bi bi-stars"></i></span>
+    <div><h3 class="card-title">AI Insights</h3><div class="card-sub">Generated from the latest analysis</div></div>
+  </div>
+  <div class="card-body">
+    {% for item in insights %}
+      <div class="insight-item"><i class="bi bi-lightbulb"></i><div>{% if tagged %}<span class="tag">{{ item.0 }}</span>{{ item.1 }}{% else %}{{ item }}{% endif %}</div></div>
+    {% empty %}
+      <div class="text-muted">No insights yet.</div>
+    {% endfor %}
+    {% if techniques %}
+    <details class="mt-3">
+      <summary class="small-caps text-muted" style="cursor:pointer;user-select:none">Technical methods <i class="bi bi-chevron-down ms-1"></i></summary>
+      <div class="d-flex flex-wrap gap-2 mt-2">{% for t in techniques %}<span class="pill"><i class="bi bi-cpu"></i>{{ t }}</span>{% endfor %}</div>
+    </details>
+    {% endif %}
+  </div>
+</div>

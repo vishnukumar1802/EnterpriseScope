@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}{{ ds.name }}{% endblock %}
+{% block page_title %}{{ ds.name }}{% endblock %}
+{% block page_sub %}{{ ds.get_department_display }} dataset · uploaded {{ ds.uploaded_at|date:"d M Y, H:i" }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a href="{% url 'datasets' %}" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>All datasets</a>
+  {% if ds.status == "analysed" %}<a href="{% url 'department' ds.department %}" class="btn btn-light"><i class="bi bi-bar-chart me-1"></i>View analysis</a>{% endif %}
+  <form method="post" action="{% url 'dataset_activate' ds.pk %}" class="ms-auto">{% csrf_token %}
+    <button class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>{% if ds.is_active %}Re-run analysis{% else %}Analyse &amp; make active{% endif %}</button></form>
+  <form method="post" action="{% url 'dataset_delete' ds.pk %}" onsubmit="return confirm('Delete this dataset and its results? This cannot be undone.')">{% csrf_token %}
+    <button class="btn btn-light text-danger"><i class="bi bi-trash me-1"></i>Delete</button></form>
+</div>
+
+{% if ds.status == "failed" %}
+  <div class="toast-x error"><i class="bi bi-x-circle"></i><div><b>This dataset could not be analysed.</b><br>{{ ds.error }}</div></div>
+{% endif %}
+
+{% if ds.report %}
+<div class="row g-3 mb-3">
+  {% with r=ds.report %}
+  <div class="col-6 col-lg"><div class="card-x kpi"><div class="kpi-icon tone-blue"><i class="bi bi-file-earmark-text"></i></div><div><div class="kpi-label">Rows uploaded</div><div class="kpi-value">{{ r.rows_in }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card-x kpi"><div class="kpi-icon tone-violet"><i class="bi bi-files"></i></div><div><div class="kpi-label">Duplicates removed</div><div class="kpi-value">{{ r.duplicates_removed }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card-x kpi"><div class="kpi-icon tone-amber"><i class="bi bi-magic"></i></div><div><div class="kpi-label">Missing values filled</div><div class="kpi-value">{{ r.missing_filled }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card-x kpi"><div class="kpi-icon tone-red"><i class="bi bi-slash-circle"></i></div><div><div class="kpi-label">Invalid rows removed</div><div class="kpi-value">{{ r.invalid_removed }}</div></div></div></div>
+  <div class="col-12 col-lg"><div class="card-x kpi"><div class="kpi-icon tone-green"><i class="bi bi-check2-circle"></i></div><div><div class="kpi-label">Clean rows analysed</div><div class="kpi-value">{{ r.rows_out }}</div></div></div></div>
+  {% endwith %}
+</div>
+{% if quality %}
+<div class="card-x mb-3">
+  <div class="card-head"><div class="kpi-icon tone-blue" style="width:34px;height:34px;font-size:15px"><i class="bi bi-clipboard2-check"></i></div>
+    <div><h3 class="card-title">Data quality score</h3><div class="card-sub">How trustworthy this file is before analysis</div></div>
+    <span class="risk {% if quality.score >= 90 %}risk-Low{% elif quality.score >= 60 %}risk-Medium{% else %}risk-High{% endif %} ms-auto fs-6">{{ quality.score }}/100 · Grade {{ quality.grade }}</span></div>
+  <div class="card-body">
+    <div class="row g-3">
+      {% for label, key, weight, hint in quality_rows %}
+      <div class="col-sm-6 col-xl-3">
+        <div class="d-flex justify-content-between" style="font-size:13px"><span class="fw-600">{{ label }}</span><span>{{ quality.parts|get:key }}%</span></div>
+        <div class="meter my-1"><span data-style-width="{{ quality.parts|get:key }}%" data-style-bg="{% if quality.parts|get:key >= 95 %}#16a34a{% elif quality.parts|get:key >= 80 %}#f59e0b{% else %}#dc2626{% endif %}"></span></div>
+        <div class="text-muted" style="font-size:12px">{{ hint }} · weight {{ weight }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if quality.issues %}<div class="small-caps mt-3 mb-1">Issues found</div>
+      <ul class="mb-0" style="font-size:13px">{% for i in quality.issues %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% else %}<p class="text-success mt-3 mb-0" style="font-size:13px"><i class="bi bi-check2-circle me-1"></i>No quality issues found.</p>{% endif %}
+  </div>
+</div>
+{% endif %}
+<div class="card-x mb-3">
+  <div class="card-head"><div class="kpi-icon tone-green" style="width:34px;height:34px;font-size:15px"><i class="bi bi-funnel"></i></div><div><h3 class="card-title">Data processing report</h3><div class="card-sub">What the preprocessing module did before the AI analysis</div></div></div>
+  <div class="card-body">
+    <ol class="mb-0" style="line-height:1.9">
+      <li>Read the file and matched its columns to the {{ ds.get_department_display }} format{% if ds.report.columns_mapped %}: {% for m in ds.report.columns_mapped %}<code>{{ m }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}{% else %} (all names already matched){% endif %}.</li>
+      <li>Removed <b>{{ ds.report.duplicates_removed }}</b> duplicate records.</li>
+      <li>Converted dates and numbers; removed <b>{{ ds.report.invalid_removed }}</b> rows with values that could not be fixed (bad dates, negative amounts, missing IDs).</li>
+      <li>Filled <b>{{ ds.report.missing_filled }}</b> blank cells (numbers → median, text → most common value).</li>
+      <li>Columns used: {% for c in ds.report.columns %}<span class="reason">{{ c }}</span>{% endfor %}</li>
+    </ol>
+  </div>
+</div>
+{% endif %}
+
+<div class="card-x">
+  <div class="card-head"><div><h3 class="card-title">Raw data preview</h3><div class="card-sub">First 12 rows of the uploaded file (before cleaning)</div></div></div>
+  <div class="table-wrap mt-3">
+    {% if cols %}
+    <table class="table-x"><thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in rows %}<tr>{% for v in row %}<td class="text-nowrap">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+    {% else %}<p class="text-muted p-3">The file could not be previewed.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

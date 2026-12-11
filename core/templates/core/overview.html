@@ -1,0 +1,193 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Overview{% endblock %}
+{% block page_title %}Enterprise Overview{% endblock %}
+{% block page_sub %}Organisation-wide risk, anomalies and predictions across all departments{% endblock %}
+{% block content %}
+
+{% if no_access %}
+  <div class="card-x empty">
+    <div class="ic tone-amber"><i class="bi bi-person-lock"></i></div>
+    <h3 class="fw-bold fs-5">No department assigned yet</h3>
+    <p class="text-muted">Your account is a Department Head without a department. Ask the administrator to assign one in User Management.</p>
+  </div>
+{% elif not departments_analysed %}
+  <div class="card-x empty">
+    <div class="ic tone-blue"><i class="bi bi-database-add"></i></div>
+    <h3 class="fw-bold fs-5">No datasets analysed yet</h3>
+    <p class="text-muted">Upload HR, Finance, Sales or Inventory data to start the AI analysis.</p>
+    <a href="{% url 'datasets' %}" class="btn btn-primary"><i class="bi bi-upload me-1"></i>Upload a dataset</a>
+  </div>
+{% else %}
+
+<!-- ===== KPI row -->
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-xl-3"><div class="card-x kpi"><div class="kpi-icon tone-blue"><i class="bi bi-database"></i></div>
+    <div><div class="kpi-label">Datasets analysed</div><div class="kpi-value">{{ datasets_count }}</div><div class="kpi-sub">{{ departments_analysed }} of {{ department_total }} department{{ department_total|pluralize }} covered</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card-x kpi"><div class="kpi-icon tone-violet"><i class="bi bi-activity"></i></div>
+    <div><div class="kpi-label">Anomalies detected</div><div class="kpi-value">{{ anomalies }}</div><div class="kpi-sub">unusual transactions, months &amp; demand</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card-x kpi"><div class="kpi-icon tone-red"><i class="bi bi-bell"></i></div>
+    <div><div class="kpi-label">Open risk alerts</div><div class="kpi-value">{{ open_alert_count }}</div><div class="kpi-sub">{{ high_alert_count }} high priority</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card-x kpi"><div class="kpi-icon tone-amber"><i class="bi bi-exclamation-diamond"></i></div>
+    <div><div class="kpi-label">High-risk departments</div><div class="kpi-value">{{ high_depts|length }}</div><div class="kpi-sub">{% if high_depts %}{{ high_depts|join:", " }}{% else %}none right now{% endif %}</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <!-- ===== Enterprise risk index -->
+  <div class="col-lg-4 col-xl-3">
+    <div class="card-x h-100">
+      <div class="card-head"><h3 class="card-title">Enterprise Risk Index</h3></div>
+      <div class="card-body d-flex flex-column align-items-center text-center">
+        <div class="score-ring my-2" data-style-val="{{ enterprise_score }}" data-style-col="{{ enterprise_level|risk_color }}">
+          <div class="inner"><div><div class="val">{{ enterprise_score|floatformat:0 }}</div><div class="lbl">out of 100</div></div></div>
+        </div>
+        <span class="risk risk-{{ enterprise_level }} mt-2">{{ enterprise_level }} overall risk</span>
+        <p class="text-muted mt-3 mb-0" style="font-size:12.5px">Average of the four department risk scores. Each score comes from the AI's Low / Medium / High assessment of that department's items.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Business pulse (sales trend + forecast) -->
+  {% if show_pulse %}<div class="col-lg-8 col-xl-6">
+    <div class="card-x h-100">
+      <div class="card-head">
+        <div><h3 class="card-title">Business Pulse</h3><div class="card-sub">Monthly revenue with AI forecast for the next 3 months</div></div>
+        <div class="actions"><a href="{% url 'department' 'sales' %}" class="btn btn-sm btn-light">Sales analysis <i class="bi bi-arrow-right"></i></a></div>
+      </div>
+      <div class="card-body">{% if chart_data.sales %}<div class="chart-box"><canvas id="pulseChart"></canvas></div>{% else %}<p class="text-muted">Upload sales data to see the revenue forecast.</p>{% endif %}</div>
+    </div>
+  </div>{% endif %}
+  <!-- ===== Predictions -->
+  <div class="{% if show_pulse %}col-lg-12 col-xl-3{% else %}col-lg-8 col-xl-9{% endif %}">
+    <div class="card-x h-100">
+      <div class="card-head"><h3 class="card-title">AI Predictions</h3></div>
+      <div class="card-body">
+        {% for p in predictions %}
+          <div class="d-flex align-items-center gap-3 {% if not forloop.last %}mb-3 pb-3 border-bottom{% endif %}">
+            <div class="kpi-icon tone-blue" style="width:38px;height:38px;font-size:16px"><i class="bi bi-{{ p.3 }}"></i></div>
+            <div class="flex-grow-1"><div class="text-muted" style="font-size:12px">{{ p.0 }} · {{ p.1 }}</div><div class="fw-bold fs-5">{{ p.2 }}</div></div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Department health cards -->
+<div class="row g-3 mb-3">
+  {% for c in cards %}
+  <div class="col-sm-6 col-xl-3">
+    {% if c.result %}
+    <a href="{% url 'department' c.key %}" class="card-x dept-card">
+      <div class="d-flex align-items-center gap-2">
+        <div class="kpi-icon tone-{{ c.result.risk_level|risk_tone }}" style="width:36px;height:36px;font-size:16px"><i class="bi bi-{{ c.icon }}"></i></div>
+        <div class="fw-600">{{ c.short }}</div>
+        <span class="risk risk-{{ c.result.risk_level }} ms-auto">{{ c.result.risk_level }}</span>
+      </div>
+      <div class="d-flex align-items-end justify-content-between"><span class="fs-3 fw-bold">{{ c.result.risk_score|floatformat:0 }}<span class="text-muted fs-6 fw-normal">/100</span></span>
+        <span class="text-muted" style="font-size:12px">{{ c.data.risk.counts.High }} high · {{ c.data.risk.counts.Medium }} medium</span></div>
+      <div class="meter"><span data-style-width="{{ c.result.risk_score }}%" data-style-bg="{{ c.result.risk_level|risk_color }}"></span></div>
+      <div class="text-muted" style="font-size:12.5px;line-height:1.45">{{ c.data.insights.0 }}</div>
+    </a>
+    {% else %}
+    <a href="{% url 'datasets' %}?dept={{ c.key }}" class="card-x dept-card justify-content-center align-items-center text-center text-muted">
+      <i class="bi bi-{{ c.icon }} fs-3"></i><div class="fw-600 text-dark">{{ c.name }}</div><div style="font-size:12.5px">No data yet · upload a dataset</div>
+    </a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mb-3">
+  <!-- ===== Risk trend over time -->
+  <div class="{% if cross %}col-xl-7{% else %}col-12{% endif %}">
+    <div class="card-x h-100">
+      <div class="card-head"><div><h3 class="card-title">Risk Trend</h3><div class="card-sub">Department risk score at the end of each month (same AI models re-run on the data as it was then)</div></div></div>
+      <div class="card-body">
+        {% if chart_data.trend.datasets %}<div class="chart-box"><canvas id="trendChart"></canvas></div>
+        {% else %}<p class="text-muted mb-0">A trend appears once a department with dated data (Finance, Sales or Inventory) is analysed.</p>{% endif %}
+        {% for s in chart_data.trend.single %}<p class="text-muted mb-0 mt-2" style="font-size:12px"><i class="bi bi-info-circle me-1"></i>{{ s.dept|upper }} data has no dates, so it appears only in the current risk index ({{ s.score|floatformat:0 }}/100).</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  {% if cross %}
+  <!-- ===== Cross-department insights -->
+  <div class="col-xl-5">
+    <div class="card-x h-100">
+      <div class="card-head"><div class="kpi-icon tone-violet" style="width:34px;height:34px;font-size:15px"><i class="bi bi-diagram-3"></i></div>
+        <div><h3 class="card-title">Cross-Department Insights</h3><div class="card-sub">Connections between departments that no single report shows</div></div></div>
+      <div class="card-body">
+        {% for i in cross.insights %}<div class="insight-item"><i class="bi bi-link-45deg"></i><div>{{ i }}</div></div>{% empty %}<p class="text-muted">No strong cross-department links found.</p>{% endfor %}
+        {% if cross.correlation %}
+        <div class="small-caps mt-3 mb-2">Monthly correlation ({{ cross.correlation.months }} months)</div>
+        <div class="table-wrap"><table class="table-x text-center" style="font-size:12px"><thead><tr><th></th>{% for l in cross.correlation.labels %}<th class="text-center" style="white-space:normal">{{ l }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in cross.correlation.matrix %}<tr><th>{% for l in cross.correlation.labels %}{% if forloop.counter0 == forloop.parentloop.counter0 %}{{ l }}{% endif %}{% endfor %}</th>
+            {% for v in row %}<td class="fw-600 corr-cell" data-corr="{{ v }}">{{ v|floatformat:2 }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        <p class="text-muted mt-2 mb-0" style="font-size:12px">+1 = always rise together · 0 = unrelated · −1 = move in opposite directions</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="row g-3">
+  <!-- ===== Recent alerts -->
+  <div class="col-xl-8">
+    <div class="card-x h-100">
+      <div class="card-head"><div><h3 class="card-title">Recent Risk Alerts</h3><div class="card-sub">Highest priority first</div></div>
+        <div class="actions"><a href="{% url 'alerts' %}" class="btn btn-sm btn-light">View all</a></div></div>
+      <div class="table-wrap mt-3">
+        <table class="table-x">
+          <thead><tr><th>Level</th><th>Department</th><th>Alert</th><th>Detected</th></tr></thead>
+          <tbody>
+            {% for a in recent_alerts %}
+            <tr>
+              <td><span class="risk risk-{{ a.level }}">{{ a.level }}</span></td>
+              <td>{{ a.get_department_display }}</td>
+              <td><div class="fw-600 text-dark">{{ a.title }}</div><div class="text-muted clamp2" style="font-size:12.5px">{{ a.message }}</div></td>
+              <td class="text-muted text-nowrap">{{ a.created_at|date:"d M, H:i" }}</td>
+            </tr>
+            {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">No open alerts 🎉</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- ===== AI insights -->
+  <div class="col-xl-4">
+    {% include "core/partials/insights.html" with insights=insights tagged=True %}
+  </div>
+  <div class="col-lg-6">
+    <div class="card-x h-100"><div class="card-head"><h3 class="card-title">Risk score by department</h3></div>
+      <div class="card-body"><div class="chart-box sm"><canvas id="riskChart"></canvas></div></div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-x h-100"><div class="card-head"><h3 class="card-title">Open alerts by department</h3></div>
+      <div class="card-body"><div class="chart-box sm"><canvas id="alertChart"></canvas></div></div></div>
+  </div>
+</div>
+{% endif %}
+{{ chart_data|json_script:"chartData" }}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const d = ES.data("chartData");
+  if (d && d.sales) ES.forecast("pulseChart", d.sales, "inr", "Revenue");
+  if (d) {
+    const col = d.risk.values.map(v => v >= 50 ? ES.C.red : v >= 25 ? ES.C.amber : ES.C.green);
+    ES.bar("riskChart", d.risk.labels, [{ label: "Risk score", data: d.risk.values, backgroundColor: col }], "raw", { max: 100 });
+    ES.bar("alertChart", d.alerts.labels, [
+      { label: "High", data: d.alerts.high, color: ES.C.red },
+      { label: "Medium", data: d.alerts.medium, color: ES.C.amber }], "raw", { stacked: true });
+    const colors = { hr: ES.C.blue, finance: ES.C.violet, sales: "#0ea5e9", inventory: ES.C.amber };
+    if (d.trend && d.trend.datasets.length) {
+      ES.line("trendChart", d.trend.labels, d.trend.datasets.map(s => ({ label: s.label, data: s.data, color: colors[s.dept], pointRadius: 3, spanGaps: true })), "raw", { max: 100 });
+    }
+  }
+  // colour the correlation cells: strong positive = blue, strong negative = red
+  document.querySelectorAll(".corr-cell").forEach(td => {
+    const v = parseFloat(td.dataset.corr);
+    td.style.background = v >= 0 ? `rgba(37,99,235,${Math.abs(v) * 0.35})` : `rgba(220,38,38,${Math.abs(v) * 0.35})`;
+  });
+</script>
+{% endblock %}

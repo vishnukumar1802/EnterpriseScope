@@ -1,0 +1,481 @@
+Month,ProductID,ProductName,Category,Warehouse,UnitsSold,StockOnHand,ReorderPoint,LeadTimeDays,UnitCost
+2024-12-01,P101,LED Monitor 24in,Electronics,Chennai WH,182,391,74,10,256.19
+2025-01-01,P101,LED Monitor 24in,Electronics,Chennai WH,161,324,74,10,295.61
+2025-02-01,P101,LED Monitor 24in,Electronics,Chennai WH,166,280,74,10,2.39
+2025-03-01,P101,LED Monitor 24in,Electronics,Chennai WH,140,268,74,10,129.0
+2025-04-01,P101,LED Monitor 24in,Electronics,Chennai WH,140,254,74,10,260.78
+2025-05-01,P101,LED Monitor 24in,Electronics,Chennai WH,138,278,74,10,68.26
+2025-06-01,P101,LED Monitor 24in,Electronics,Chennai WH,160,292,74,10,230.11
+2025-07-01,P101,LED Monitor 24in,Electronics,Chennai WH,194,328,74,10,83.67
+2025-08-01,P101,LED Monitor 24in,Electronics,Chennai WH,218,396,74,10,89.09
+2025-09-01,P101,LED Monitor 24in,Electronics,Chennai WH,232,442,74,10,62.21
+2025-10-01,P101,LED Monitor 24in,Electronics,Chennai WH,257,435,74,10,124.21
+2025-11-01,P101,LED Monitor 24in,Electronics,Chennai WH,232,428,74,10,98.59
+2025-12-01,P101,LED Monitor 24in,Electronics,Chennai WH,217,387,74,10,291.42
+2026-01-01,P101,LED Monitor 24in,Electronics,Chennai WH,203,367,74,10,201.63
+2026-02-01,P101,LED Monitor 24in,Electronics,Chennai WH,165,311,74,10,194.05
+2026-03-01,P101,LED Monitor 24in,Electronics,Chennai WH,160,281,74,10,22.5
+2026-04-01,P101,LED Monitor 24in,Electronics,Chennai WH,145,297,74,10,257.39
+2026-05-01,P101,LED Monitor 24in,Electronics,Chennai WH,150,316,74,10,20.87
+2026-06-01,P101,LED Monitor 24in,Electronics,Chennai WH,167,344,74,10,213.45
+2026-07-01,P101,LED Monitor 24in,Electronics,Chennai WH,206,373,74,10,293.38
+2026-08-01,P101,LED Monitor 24in,Electronics,Chennai WH,220,433,74,10,151.97
+2026-09-01,P101,LED Monitor 24in,Electronics,Chennai WH,270,455,74,10,188.23
+2026-10-01,P101,LED Monitor 24in,Electronics,Chennai WH,270,477,74,10,218.56
+2026-11-01,P101,LED Monitor 24in,Electronics,Chennai WH,271,473,74,10,181.59
+2024-12-01,P102,Wireless Mouse,Electronics,Chennai WH,123,229,102,20,209.72
+2025-01-01,P102,Wireless Mouse,Electronics,Chennai WH,121,193,102,20,18.41
+2025-02-01,P102,Wireless Mouse,Electronics,Chennai WH,98,186,102,20,273.81
+2025-03-01,P102,Wireless Mouse,Electronics,Chennai WH,96,151,102,20,244.66
+2025-04-01,P102,Wireless Mouse,Electronics,Chennai WH,102,146,102,20,267.81
+2025-05-01,P102,Wireless Mouse,Electronics,Chennai WH,97,164,102,20,116.29
+2025-06-01,P102,Wireless Mouse,Electronics,Chennai WH,103,183,102,20,99.86
+2025-07-01,P102,Wireless Mouse,Electronics,Chennai WH,122,213,102,20,209.21
+2025-08-01,P102,Wireless Mouse,Electronics,Chennai WH,135,246,102,20,32.22
+2025-09-01,P102,Wireless Mouse,Electronics,Chennai WH,156,269,102,20,141.71
+2025-10-01,P102,Wireless Mouse,Electronics,Chennai WH,157,270,102,20,233.47
+2025-11-01,P102,Wireless Mouse,Electronics,Chennai WH,164,264,102,20,163.91
+2025-12-01,P102,Wireless Mouse,Electronics,Chennai WH,153,242,102,20,84.01
+2026-01-01,P102,Wireless Mouse,Electronics,Chennai WH,126,215,102,20,64.34
+2026-02-01,P102,Wireless Mouse,Electronics,Chennai WH,119,190,102,20,282.3
+2026-03-01,P102,Wireless Mouse,Electronics,Chennai WH,107,165,102,20,282.72
+2026-04-01,P102,Wireless Mouse,Electronics,Chennai WH,114,158,102,20,115.93
+2026-05-01,P102,Wireless Mouse,Electronics,Chennai WH,109,180,102,20,283.09
+2026-06-01,P102,Wireless Mouse,Electronics,Chennai WH,121,199,102,20,228.68
+2026-07-01,P102,Wireless Mouse,Electronics,Chennai WH,142,235,102,20,264.56
+2026-08-01,P102,Wireless Mouse,Electronics,Chennai WH,167,261,102,20,132.64
+2026-09-01,P102,Wireless Mouse,Electronics,Chennai WH,173,289,102,20,35.63
+2026-10-01,P102,Wireless Mouse,Electronics,Chennai WH,197,266,102,20,179.98
+2026-11-01,P102,Wireless Mouse,Electronics,Chennai WH,197,265,102,20,123.78
+2024-12-01,P103,USB-C Hub,Electronics,Mumbai WH,188,301,117,16,231.48
+2025-01-01,P103,USB-C Hub,Electronics,Mumbai WH,180,251,117,16,186.06
+2025-02-01,P103,USB-C Hub,Electronics,Mumbai WH,139,241,117,16,224.28
+2025-03-01,P103,USB-C Hub,Electronics,Mumbai WH,125,213,117,16,232.26
+2025-04-01,P103,USB-C Hub,Electronics,Mumbai WH,131,206,117,16,151.08
+2025-05-01,P103,USB-C Hub,Electronics,Mumbai WH,146,208,117,16,25.37
+2025-06-01,P103,USB-C Hub,Electronics,Mumbai WH,172,219,117,16,105.13
+2025-07-01,P103,USB-C Hub,Electronics,Mumbai WH,188,278,117,16,81.74
+2025-08-01,P103,USB-C Hub,Electronics,Mumbai WH,197,333,117,16,224.11
+2025-09-01,P103,USB-C Hub,Electronics,Mumbai WH,215,347,117,16,223.94
+2025-10-01,P103,USB-C Hub,Electronics,Mumbai WH,233,358,117,16,206.86
+2025-11-01,P103,USB-C Hub,Electronics,Mumbai WH,225,354,117,16,181.85
+2025-12-01,P103,USB-C Hub,Electronics,Mumbai WH,212,324,117,16,189.49
+2026-01-01,P103,USB-C Hub,Electronics,Mumbai WH,184,284,117,16,4.69
+2026-02-01,P103,USB-C Hub,Electronics,Mumbai WH,160,256,117,16,156.16
+2026-03-01,P103,USB-C Hub,Electronics,Mumbai WH,160,223,117,16,74.7
+2026-04-01,P103,USB-C Hub,Electronics,Mumbai WH,150,229,117,16,196.38
+2026-05-01,P103,USB-C Hub,Electronics,Mumbai WH,150,249,117,16,266.95
+2026-06-01,P103,USB-C Hub,Electronics,Mumbai WH,165,275,117,16,275.66
+2026-07-01,P103,USB-C Hub,Electronics,Mumbai WH,183,312,117,16,279.31
+2026-08-01,P103,USB-C Hub,Electronics,Mumbai WH,220,358,117,16,108.57
+2026-09-01,P103,USB-C Hub,Electronics,Mumbai WH,241,389,117,16,254.73
+2026-10-01,P103,USB-C Hub,Electronics,Mumbai WH,267,374,117,16,73.74
+2026-11-01,P103,USB-C Hub,Electronics,Mumbai WH,717,0,117,16,248.1
+2024-12-01,P104,Laptop Stand,Electronics,Bengaluru WH,191,255,114,17,216.24
+2025-01-01,P104,Laptop Stand,Electronics,Bengaluru WH,166,237,114,17,48.23
+2025-02-01,P104,Laptop Stand,Electronics,Bengaluru WH,137,217,114,17,243.87
+2025-03-01,P104,Laptop Stand,Electronics,Bengaluru WH,124,199,114,17,271.2
+2025-04-01,P104,Laptop Stand,Electronics,Bengaluru WH,121,186,114,17,256.87
+2025-05-01,P104,Laptop Stand,Electronics,Bengaluru WH,132,195,114,17,46.56
+2025-06-01,P104,Laptop Stand,Electronics,Bengaluru WH,142,244,114,17,83.78
+2025-07-01,P104,Laptop Stand,Electronics,Bengaluru WH,166,273,114,17,41.79
+2025-08-01,P104,Laptop Stand,Electronics,Bengaluru WH,199,293,114,17,88.9
+2025-09-01,P104,Laptop Stand,Electronics,Bengaluru WH,172,352,114,17,285.21
+2025-10-01,P104,Laptop Stand,Electronics,Bengaluru WH,224,336,114,17,124.93
+2025-11-01,P104,Laptop Stand,Electronics,Bengaluru WH,197,359,114,17,197.67
+2025-12-01,P104,Laptop Stand,Electronics,Bengaluru WH,216,280,114,17,171.38
+2026-01-01,P104,Laptop Stand,Electronics,Bengaluru WH,182,278,114,17,119.77
+2026-02-01,P104,Laptop Stand,Electronics,Bengaluru WH,162,237,114,17,280.66
+2026-03-01,P104,Laptop Stand,Electronics,Bengaluru WH,140,230,114,17,96.31
+2026-04-01,P104,Laptop Stand,Electronics,Bengaluru WH,142,203,114,17,98.72
+2026-05-01,P104,Laptop Stand,Electronics,Bengaluru WH,143,222,114,17,216.84
+2026-06-01,P104,Laptop Stand,Electronics,Bengaluru WH,165,259,114,17,34.18
+2026-07-01,P104,Laptop Stand,Electronics,Bengaluru WH,180,315,114,17,169.57
+2026-08-01,P104,Laptop Stand,Electronics,Bengaluru WH,205,357,114,17,121.96
+2026-09-01,P104,Laptop Stand,Electronics,Bengaluru WH,218,392,114,17,126.9
+2026-10-01,P104,Laptop Stand,Electronics,Bengaluru WH,228,387,114,17,295.53
+2026-11-01,P104,Laptop Stand,Electronics,Bengaluru WH,204,386,114,17,163.6
+2024-12-01,P105,Office Chair,Furniture,Chennai WH,226,421,96,12,237.63
+2025-01-01,P105,Office Chair,Furniture,Chennai WH,196,363,96,12,205.6
+2025-02-01,P105,Office Chair,Furniture,Chennai WH,155,360,96,12,46.02
+2025-03-01,P105,Office Chair,Furniture,Chennai WH,158,288,96,12,212.26
+2025-04-01,P105,Office Chair,Furniture,Chennai WH,149,277,96,12,193.87
+2025-05-01,P105,Office Chair,Furniture,Chennai WH,140,329,96,12,230.18
+2025-06-01,P105,Office Chair,Furniture,Chennai WH,158,368,96,12,265.39
+2025-07-01,P105,Office Chair,Furniture,Chennai WH,209,368,96,12,248.27
+2025-08-01,P105,Office Chair,Furniture,Chennai WH,230,454,96,12,164.81
+2025-09-01,P105,Office Chair,Furniture,Chennai WH,246,510,96,12,135.07
+2025-10-01,P105,Office Chair,Furniture,Chennai WH,252,503,96,12,121.46
+2025-11-01,P105,Office Chair,Furniture,Chennai WH,246,494,96,12,154.56
+2025-12-01,P105,Office Chair,Furniture,Chennai WH,229,491,96,12,88.88
+2026-01-01,P105,Office Chair,Furniture,Chennai WH,200,419,96,12,157.25
+2026-02-01,P105,Office Chair,Furniture,Chennai WH,185,367,96,12,50.92
+2026-03-01,P105,Office Chair,Furniture,Chennai WH,159,336,96,12,159.2
+2026-04-01,P105,Office Chair,Furniture,Chennai WH,168,322,96,12,163.02
+2026-05-01,P105,Office Chair,Furniture,Chennai WH,159,343,96,12,31.96
+2026-06-01,P105,Office Chair,Furniture,Chennai WH,185,374,96,12,93.26
+2026-07-01,P105,Office Chair,Furniture,Chennai WH,225,460,96,12,28.78
+2026-08-01,P105,Office Chair,Furniture,Chennai WH,259,509,96,12,14.03
+2026-09-01,P105,Office Chair,Furniture,Chennai WH,267,571,96,12,256.88
+2026-10-01,P105,Office Chair,Furniture,Chennai WH,290,565,96,12,78.51
+2026-11-01,P105,Office Chair,Furniture,Chennai WH,273,587,96,12,58.22
+2024-12-01,P106,Standing Desk,Furniture,Chennai WH,289,255,57,5,271.71
+2025-01-01,P106,Standing Desk,Furniture,Chennai WH,257,226,57,5,270.25
+2025-02-01,P106,Standing Desk,Furniture,Chennai WH,249,176,57,5,13.56
+2025-03-01,P106,Standing Desk,Furniture,Chennai WH,229,155,57,5,286.64
+2025-04-01,P106,Standing Desk,Furniture,Chennai WH,223,155,57,5,240.19
+2025-05-01,P106,Standing Desk,Furniture,Chennai WH,204,193,57,5,72.52
+2025-06-01,P106,Standing Desk,Furniture,Chennai WH,215,234,57,5,100.11
+2025-07-01,P106,Standing Desk,Furniture,Chennai WH,263,238,57,5,178.81
+2025-08-01,P106,Standing Desk,Furniture,Chennai WH,335,248,57,5,53.93
+2025-09-01,P106,Standing Desk,Furniture,Chennai WH,358,262,57,5,188.6
+2025-10-01,P106,Standing Desk,Furniture,Chennai WH,380,274,57,5,267.64
+2025-11-01,P106,Standing Desk,Furniture,Chennai WH,403,236,57,5,97.9
+2025-12-01,P106,Standing Desk,Furniture,Chennai WH,315,285,57,5,205.32
+2026-01-01,P106,Standing Desk,Furniture,Chennai WH,296,236,57,5,20.23
+2026-02-01,P106,Standing Desk,Furniture,Chennai WH,248,229,57,5,93.65
+2026-03-01,P106,Standing Desk,Furniture,Chennai WH,238,185,57,5,206.75
+2026-04-01,P106,Standing Desk,Furniture,Chennai WH,242,178,57,5,179.58
+2026-05-01,P106,Standing Desk,Furniture,Chennai WH,232,210,57,5,67.96
+2026-06-01,P106,Standing Desk,Furniture,Chennai WH,254,237,57,5,25.68
+2026-07-01,P106,Standing Desk,Furniture,Chennai WH,300,270,57,5,282.4
+2026-08-01,P106,Standing Desk,Furniture,Chennai WH,328,324,57,5,241.28
+2026-09-01,P106,Standing Desk,Furniture,Chennai WH,397,293,57,5,271.99
+2026-10-01,P106,Standing Desk,Furniture,Chennai WH,359,376,57,5,10.97
+2026-11-01,P106,Standing Desk,Furniture,Chennai WH,447,260,57,5,52.59
+2024-12-01,P107,Filing Cabinet,Furniture,Chennai WH,118,214,85,16,271.03
+2025-01-01,P107,Filing Cabinet,Furniture,Chennai WH,139,156,85,16,203.59
+2025-02-01,P107,Filing Cabinet,Furniture,Chennai WH,106,151,85,16,259.61
+2025-03-01,P107,Filing Cabinet,Furniture,Chennai WH,90,144,85,16,27.53
+2025-04-01,P107,Filing Cabinet,Furniture,Chennai WH,94,137,85,16,141.75
+2025-05-01,P107,Filing Cabinet,Furniture,Chennai WH,97,143,85,16,80.52
+2025-06-01,P107,Filing Cabinet,Furniture,Chennai WH,111,170,85,16,189.47
+2025-07-01,P107,Filing Cabinet,Furniture,Chennai WH,139,169,85,16,147.94
+2025-08-01,P107,Filing Cabinet,Furniture,Chennai WH,134,219,85,16,160.79
+2025-09-01,P107,Filing Cabinet,Furniture,Chennai WH,171,216,85,16,109.26
+2025-10-01,P107,Filing Cabinet,Furniture,Chennai WH,179,218,85,16,119.15
+2025-11-01,P107,Filing Cabinet,Furniture,Chennai WH,165,226,85,16,7.1
+2025-12-01,P107,Filing Cabinet,Furniture,Chennai WH,158,210,85,16,129.15
+2026-01-01,P107,Filing Cabinet,Furniture,Chennai WH,147,195,85,16,175.28
+2026-02-01,P107,Filing Cabinet,Furniture,Chennai WH,140,159,85,16,238.88
+2026-03-01,P107,Filing Cabinet,Furniture,Chennai WH,112,147,85,16,147.84
+2026-04-01,P107,Filing Cabinet,Furniture,Chennai WH,115,144,85,16,5.64
+2026-05-01,P107,Filing Cabinet,Furniture,Chennai WH,126,146,85,16,199.87
+2026-06-01,P107,Filing Cabinet,Furniture,Chennai WH,124,173,85,16,97.23
+2026-07-01,P107,Filing Cabinet,Furniture,Chennai WH,153,204,85,16,279.07
+2026-08-01,P107,Filing Cabinet,Furniture,Chennai WH,164,246,85,16,61.03
+2026-09-01,P107,Filing Cabinet,Furniture,Chennai WH,190,240,85,16,237.73
+2026-10-01,P107,Filing Cabinet,Furniture,Chennai WH,188,269,85,16,89.23
+2026-11-01,P107,Filing Cabinet,Furniture,Chennai WH,186,265,85,16,98.7
+2024-12-01,P108,A4 Paper Ream,Stationery,Chennai WH,307,610,79,7,25.75
+2025-01-01,P108,A4 Paper Ream,Stationery,Chennai WH,278,528,79,7,199.19
+2025-02-01,P108,A4 Paper Ream,Stationery,Chennai WH,223,470,79,7,18.88
+2025-03-01,P108,A4 Paper Ream,Stationery,Chennai WH,219,442,79,7,106.66
+2025-04-01,P108,A4 Paper Ream,Stationery,Chennai WH,194,445,79,7,138.15
+2025-05-01,P108,A4 Paper Ream,Stationery,Chennai WH,202,461,79,7,193.99
+2025-06-01,P108,A4 Paper Ream,Stationery,Chennai WH,259,471,79,7,186.39
+2025-07-01,P108,A4 Paper Ream,Stationery,Chennai WH,278,605,79,7,135.01
+2025-08-01,P108,A4 Paper Ream,Stationery,Chennai WH,316,648,79,7,159.0
+2025-09-01,P108,A4 Paper Ream,Stationery,Chennai WH,363,712,79,7,296.26
+2025-10-01,P108,A4 Paper Ream,Stationery,Chennai WH,353,763,79,7,232.53
+2025-11-01,P108,A4 Paper Ream,Stationery,Chennai WH,372,696,79,7,235.03
+2025-12-01,P108,A4 Paper Ream,Stationery,Chennai WH,330,709,79,7,26.74
+2026-01-01,P108,A4 Paper Ream,Stationery,Chennai WH,295,599,79,7,216.04
+2026-02-01,P108,A4 Paper Ream,Stationery,Chennai WH,255,550,79,7,180.04
+2026-03-01,P108,A4 Paper Ream,Stationery,Chennai WH,233,514,79,7,243.06
+2026-04-01,P108,A4 Paper Ream,Stationery,Chennai WH,253,432,79,7,150.44
+2026-05-01,P108,A4 Paper Ream,Stationery,Chennai WH,201,513,79,7,43.61
+2026-06-01,P108,A4 Paper Ream,Stationery,Chennai WH,303,521,79,7,170.59
+2026-07-01,P108,A4 Paper Ream,Stationery,Chennai WH,337,629,79,7,206.39
+2026-08-01,P108,A4 Paper Ream,Stationery,Chennai WH,372,684,79,7,200.37
+2026-09-01,P108,A4 Paper Ream,Stationery,Chennai WH,375,825,79,7,230.45
+2026-10-01,P108,A4 Paper Ream,Stationery,Chennai WH,378,845,79,7,209.18
+2026-11-01,P108,A4 Paper Ream,Stationery,Chennai WH,399,776,79,7,68.73
+2024-12-01,P109,Gel Pen Box,Stationery,Mumbai WH,239,436,123,14,276.04
+2025-01-01,P109,Gel Pen Box,Stationery,Mumbai WH,218,405,123,14,258.7
+2025-02-01,P109,Gel Pen Box,Stationery,Mumbai WH,191,355,123,14,140.57
+2025-03-01,P109,Gel Pen Box,Stationery,Mumbai WH,168,331,123,14,31.36
+2025-04-01,P109,Gel Pen Box,Stationery,Mumbai WH,181,302,123,14,238.82
+2025-05-01,P109,Gel Pen Box,Stationery,Mumbai WH,152,351,123,14,106.88
+2025-06-01,P109,Gel Pen Box,Stationery,Mumbai WH,205,361,123,14,192.48
+2025-07-01,P109,Gel Pen Box,Stationery,Mumbai WH,205,452,123,14,211.54
+2025-08-01,P109,Gel Pen Box,Stationery,Mumbai WH,265,482,123,14,233.12
+2025-09-01,P109,Gel Pen Box,Stationery,Mumbai WH,301,486,123,14,253.49
+2025-10-01,P109,Gel Pen Box,Stationery,Mumbai WH,275,549,123,14,238.64
+2025-11-01,P109,Gel Pen Box,Stationery,Mumbai WH,251,559,123,14,199.41
+2025-12-01,P109,Gel Pen Box,Stationery,Mumbai WH,255,518,123,14,28.22
+2026-01-01,P109,Gel Pen Box,Stationery,Mumbai WH,257,430,123,14,32.87
+2026-02-01,P109,Gel Pen Box,Stationery,Mumbai WH,185,423,123,14,198.51
+2026-03-01,P109,Gel Pen Box,Stationery,Mumbai WH,174,378,123,14,209.82
+2026-04-01,P109,Gel Pen Box,Stationery,Mumbai WH,168,350,123,14,77.92
+2026-05-01,P109,Gel Pen Box,Stationery,Mumbai WH,192,377,123,14,105.54
+2026-06-01,P109,Gel Pen Box,Stationery,Mumbai WH,206,444,123,14,277.51
+2026-07-01,P109,Gel Pen Box,Stationery,Mumbai WH,234,477,123,14,244.85
+2026-08-01,P109,Gel Pen Box,Stationery,Mumbai WH,296,510,123,14,127.46
+2026-09-01,P109,Gel Pen Box,Stationery,Mumbai WH,311,569,123,14,47.6
+2026-10-01,P109,Gel Pen Box,Stationery,Mumbai WH,307,618,123,14,235.74
+2026-11-01,P109,Gel Pen Box,Stationery,Mumbai WH,284,638,123,14,34.96
+2024-12-01,P110,Sticky Notes,Stationery,Bengaluru WH,219,400,88,11,109.42
+2025-01-01,P110,Sticky Notes,Stationery,Bengaluru WH,180,369,88,11,253.44
+2025-02-01,P110,Sticky Notes,Stationery,Bengaluru WH,172,314,88,11,275.4
+2025-03-01,P110,Sticky Notes,Stationery,Bengaluru WH,161,285,88,11,278.25
+2025-04-01,P110,Sticky Notes,Stationery,Bengaluru WH,127,290,88,11,13.51
+2025-05-01,P110,Sticky Notes,Stationery,Bengaluru WH,146,295,88,11,31.58
+2025-06-01,P110,Sticky Notes,Stationery,Bengaluru WH,176,330,88,11,197.05
+2025-07-01,P110,Sticky Notes,Stationery,Bengaluru WH,199,378,88,11,164.76
+2025-08-01,P110,Sticky Notes,Stationery,Bengaluru WH,210,451,88,11,81.83
+2025-09-01,P110,Sticky Notes,Stationery,Bengaluru WH,252,489,88,11,7.0
+2025-10-01,P110,Sticky Notes,Stationery,Bengaluru WH,272,462,88,11,235.68
+2025-11-01,P110,Sticky Notes,Stationery,Bengaluru WH,251,497,88,11,196.17
+2025-12-01,P110,Sticky Notes,Stationery,Bengaluru WH,237,454,88,11,7.6
+2026-01-01,P110,Sticky Notes,Stationery,Bengaluru WH,235,384,88,11,134.45
+2026-02-01,P110,Sticky Notes,Stationery,Bengaluru WH,188,354,88,11,92.53
+2026-03-01,P110,Sticky Notes,Stationery,Bengaluru WH,169,315,88,11,199.95
+2026-04-01,P110,Sticky Notes,Stationery,Bengaluru WH,171,305,88,11,185.15
+2026-05-01,P110,Sticky Notes,Stationery,Bengaluru WH,176,330,88,11,161.3
+2026-06-01,P110,Sticky Notes,Stationery,Bengaluru WH,201,362,88,11,77.14
+2026-07-01,P110,Sticky Notes,Stationery,Bengaluru WH,224,443,88,11,59.52
+2026-08-01,P110,Sticky Notes,Stationery,Bengaluru WH,226,507,88,11,114.39
+2026-09-01,P110,Sticky Notes,Stationery,Bengaluru WH,290,505,88,11,203.5
+2026-10-01,P110,Sticky Notes,Stationery,Bengaluru WH,265,549,88,11,295.26
+2026-11-01,P110,Sticky Notes,Stationery,Bengaluru WH,285,558,88,11,48.57
+2024-12-01,P111,Printer Toner,Consumables,Mumbai WH,373,610,298,21,151.97
+2025-01-01,P111,Printer Toner,Consumables,Mumbai WH,375,500,298,21,213.76
+2025-02-01,P111,Printer Toner,Consumables,Mumbai WH,293,477,298,21,217.89
+2025-03-01,P111,Printer Toner,Consumables,Mumbai WH,241,462,298,21,218.12
+2025-04-01,P111,Printer Toner,Consumables,Mumbai WH,267,409,298,21,249.42
+2025-05-01,P111,Printer Toner,Consumables,Mumbai WH,268,421,298,21,238.29
+2025-06-01,P111,Printer Toner,Consumables,Mumbai WH,306,506,298,21,150.6
+2025-07-01,P111,Printer Toner,Consumables,Mumbai WH,313,602,298,21,185.67
+2025-08-01,P111,Printer Toner,Consumables,Mumbai WH,369,705,298,21,10.67
+2025-09-01,P111,Printer Toner,Consumables,Mumbai WH,455,672,298,21,247.21
+2025-10-01,P111,Printer Toner,Consumables,Mumbai WH,422,741,298,21,170.78
+2025-11-01,P111,Printer Toner,Consumables,Mumbai WH,387,811,298,21,214.5
+2025-12-01,P111,Printer Toner,Consumables,Mumbai WH,429,658,298,21,98.66
+2026-01-01,P111,Printer Toner,Consumables,Mumbai WH,379,574,298,21,192.62
+2026-02-01,P111,Printer Toner,Consumables,Mumbai WH,298,586,298,21,91.6
+2026-03-01,P111,Printer Toner,Consumables,Mumbai WH,286,481,298,21,158.39
+2026-04-01,P111,Printer Toner,Consumables,Mumbai WH,293,470,298,21,136.55
+2026-05-01,P111,Printer Toner,Consumables,Mumbai WH,283,527,298,21,49.0
+2026-06-01,P111,Printer Toner,Consumables,Mumbai WH,350,562,298,21,225.99
+2026-07-01,P111,Printer Toner,Consumables,Mumbai WH,361,695,298,21,70.1
+2026-08-01,P111,Printer Toner,Consumables,Mumbai WH,430,738,298,21,88.39
+2026-09-01,P111,Printer Toner,Consumables,Mumbai WH,510,771,298,21,202.63
+2026-10-01,P111,Printer Toner,Consumables,Mumbai WH,548,781,298,21,89.91
+2026-11-01,P111,Printer Toner,Consumables,Mumbai WH,1064,251,298,21,156.64
+2024-12-01,P112,Hand Sanitiser,Consumables,Mumbai WH,142,243,47,8,35.77
+2025-01-01,P112,Hand Sanitiser,Consumables,Mumbai WH,146,203,47,8,40.08
+2025-02-01,P112,Hand Sanitiser,Consumables,Mumbai WH,117,184,47,8,197.07
+2025-03-01,P112,Hand Sanitiser,Consumables,Mumbai WH,107,166,47,8,37.76
+2025-04-01,P112,Hand Sanitiser,Consumables,Mumbai WH,86,186,47,8,140.08
+2025-05-01,P112,Hand Sanitiser,Consumables,Mumbai WH,129,151,47,8,185.6
+2025-06-01,P112,Hand Sanitiser,Consumables,Mumbai WH,117,196,47,8,102.3
+2025-07-01,P112,Hand Sanitiser,Consumables,Mumbai WH,150,216,47,8,168.59
+2025-08-01,P112,Hand Sanitiser,Consumables,Mumbai WH,147,269,47,8,43.53
+2025-09-01,P112,Hand Sanitiser,Consumables,Mumbai WH,176,272,47,8,272.76
+2025-10-01,P112,Hand Sanitiser,Consumables,Mumbai WH,180,280,47,8,259.27
+2025-11-01,P112,Hand Sanitiser,Consumables,Mumbai WH,181,269,47,8,103.74
+2025-12-01,P112,Hand Sanitiser,Consumables,Mumbai WH,201,237,47,8,202.31
+2026-01-01,P112,Hand Sanitiser,Consumables,Mumbai WH,148,241,47,8,102.31
+2026-02-01,P112,Hand Sanitiser,Consumables,Mumbai WH,131,217,47,8,66.31
+2026-03-01,P112,Hand Sanitiser,Consumables,Mumbai WH,126,190,47,8,286.71
+2026-04-01,P112,Hand Sanitiser,Consumables,Mumbai WH,126,171,47,8,106.53
+2026-05-01,P112,Hand Sanitiser,Consumables,Mumbai WH,126,197,47,8,256.48
+2026-06-01,P112,Hand Sanitiser,Consumables,Mumbai WH,144,208,47,8,248.66
+2026-07-01,P112,Hand Sanitiser,Consumables,Mumbai WH,150,270,47,8,217.89
+2026-08-01,P112,Hand Sanitiser,Consumables,Mumbai WH,165,298,47,8,4.74
+2026-09-01,P112,Hand Sanitiser,Consumables,Mumbai WH,194,298,47,8,66.82
+2026-10-01,P112,Hand Sanitiser,Consumables,Mumbai WH,192,343,47,8,244.19
+2026-11-01,P112,Hand Sanitiser,Consumables,Mumbai WH,179,327,47,8,84.78
+2024-12-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,316,654,223,18,49.95
+2025-01-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,293,580,223,18,215.29
+2025-02-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,267,493,223,18,7.16
+2025-03-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,236,486,223,18,69.04
+2025-04-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,261,399,223,18,133.89
+2025-05-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,238,483,223,18,17.28
+2025-06-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,270,516,223,18,110.0
+2025-07-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,323,632,223,18,41.69
+2025-08-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,344,698,223,18,77.05
+2025-09-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,365,792,223,18,234.56
+2025-10-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,370,804,223,18,253.9
+2025-11-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,349,820,223,18,30.53
+2025-12-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,296,797,223,18,73.76
+2026-01-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,321,676,223,18,94.07
+2026-02-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,279,607,223,18,226.85
+2026-03-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,256,549,223,18,283.93
+2026-04-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,240,500,223,18,186.65
+2026-05-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,267,550,223,18,183.4
+2026-06-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,265,660,223,18,49.73
+2026-07-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,324,745,223,18,50.72
+2026-08-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,401,786,223,18,87.14
+2026-09-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,390,897,223,18,32.3
+2026-10-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,437,853,223,18,235.99
+2026-11-01,P113,Coffee Beans 1kg,Pantry,Mumbai WH,419,875,223,18,154.69
+2024-12-01,P114,Water Bottles,Pantry,Mumbai WH,239,439,168,18,250.29
+2025-01-01,P114,Water Bottles,Pantry,Mumbai WH,209,431,168,18,66.4
+2025-02-01,P114,Water Bottles,Pantry,Mumbai WH,194,358,168,18,77.81
+2025-03-01,P114,Water Bottles,Pantry,Mumbai WH,183,327,168,18,206.1
+2025-04-01,P114,Water Bottles,Pantry,Mumbai WH,148,337,168,18,219.68
+2025-05-01,P114,Water Bottles,Pantry,Mumbai WH,172,338,168,18,298.51
+2025-06-01,P114,Water Bottles,Pantry,Mumbai WH,207,362,168,18,26.24
+2025-07-01,P114,Water Bottles,Pantry,Mumbai WH,235,433,168,18,145.08
+2025-08-01,P114,Water Bottles,Pantry,Mumbai WH,265,490,168,18,73.05
+2025-09-01,P114,Water Bottles,Pantry,Mumbai WH,283,546,168,18,30.47
+2025-10-01,P114,Water Bottles,Pantry,Mumbai WH,279,566,168,18,293.1
+2025-11-01,P114,Water Bottles,Pantry,Mumbai WH,289,571,168,18,115.78
+2025-12-01,P114,Water Bottles,Pantry,Mumbai WH,270,518,168,18,2.65
+2026-01-01,P114,Water Bottles,Pantry,Mumbai WH,257,456,168,18,70.21
+2026-02-01,P114,Water Bottles,Pantry,Mumbai WH,214,399,168,18,78.01
+2026-03-01,P114,Water Bottles,Pantry,Mumbai WH,186,363,168,18,49.78
+2026-04-01,P114,Water Bottles,Pantry,Mumbai WH,176,371,168,18,160.01
+2026-05-01,P114,Water Bottles,Pantry,Mumbai WH,180,373,168,18,42.13
+2026-06-01,P114,Water Bottles,Pantry,Mumbai WH,203,441,168,18,52.75
+2026-07-01,P114,Water Bottles,Pantry,Mumbai WH,263,459,168,18,161.64
+2026-08-01,P114,Water Bottles,Pantry,Mumbai WH,260,604,168,18,180.73
+2026-09-01,P114,Water Bottles,Pantry,Mumbai WH,330,558,168,18,56.93
+2026-10-01,P114,Water Bottles,Pantry,Mumbai WH,300,653,168,18,146.37
+2026-11-01,P114,Water Bottles,Pantry,Mumbai WH,316,589,168,18,103.67
+2024-12-01,P115,Webcam HD,Electronics,Mumbai WH,455,839,240,14,268.58
+2025-01-01,P115,Webcam HD,Electronics,Mumbai WH,385,772,240,14,245.7
+2025-02-01,P115,Webcam HD,Electronics,Mumbai WH,349,678,240,14,270.97
+2025-03-01,P115,Webcam HD,Electronics,Mumbai WH,318,590,240,14,102.15
+2025-04-01,P115,Webcam HD,Electronics,Mumbai WH,313,543,240,14,28.6
+2025-05-01,P115,Webcam HD,Electronics,Mumbai WH,341,576,240,14,235.42
+2025-06-01,P115,Webcam HD,Electronics,Mumbai WH,382,672,240,14,142.09
+2025-07-01,P115,Webcam HD,Electronics,Mumbai WH,412,823,240,14,43.13
+2025-08-01,P115,Webcam HD,Electronics,Mumbai WH,490,852,240,14,115.18
+2025-09-01,P115,Webcam HD,Electronics,Mumbai WH,512,1014,240,14,116.41
+2025-10-01,P115,Webcam HD,Electronics,Mumbai WH,596,993,240,14,155.31
+2025-11-01,P115,Webcam HD,Electronics,Mumbai WH,567,961,240,14,69.12
+2025-12-01,P115,Webcam HD,Electronics,Mumbai WH,466,987,240,14,83.73
+2026-01-01,P115,Webcam HD,Electronics,Mumbai WH,465,777,240,14,91.26
+2026-02-01,P115,Webcam HD,Electronics,Mumbai WH,396,768,240,14,33.08
+2026-03-01,P115,Webcam HD,Electronics,Mumbai WH,367,643,240,14,89.88
+2026-04-01,P115,Webcam HD,Electronics,Mumbai WH,358,628,240,14,182.66
+2026-05-01,P115,Webcam HD,Electronics,Mumbai WH,393,638,240,14,233.87
+2026-06-01,P115,Webcam HD,Electronics,Mumbai WH,425,729,240,14,15.12
+2026-07-01,P115,Webcam HD,Electronics,Mumbai WH,463,886,240,14,123.07
+2026-08-01,P115,Webcam HD,Electronics,Mumbai WH,559,943,240,14,20.29
+2026-09-01,P115,Webcam HD,Electronics,Mumbai WH,534,1186,240,14,65.82
+2026-10-01,P115,Webcam HD,Electronics,Mumbai WH,650,1046,240,14,15.64
+2026-11-01,P115,Webcam HD,Electronics,Mumbai WH,624,1037,240,14,215.34
+2024-12-01,P116,Headset,Electronics,Bengaluru WH,333,804,234,17,88.91
+2025-01-01,P116,Headset,Electronics,Bengaluru WH,286,755,234,17,52.34
+2025-02-01,P116,Headset,Electronics,Bengaluru WH,270,630,234,17,75.3
+2025-03-01,P116,Headset,Electronics,Bengaluru WH,229,612,234,17,163.7
+2025-04-01,P116,Headset,Electronics,Bengaluru WH,244,554,234,17,94.89
+2025-05-01,P116,Headset,Electronics,Bengaluru WH,280,548,234,17,244.34
+2025-06-01,P116,Headset,Electronics,Bengaluru WH,260,679,234,17,206.86
+2025-07-01,P116,Headset,Electronics,Bengaluru WH,356,759,234,17,245.46
+2025-08-01,P116,Headset,Electronics,Bengaluru WH,412,819,234,17,136.69
+2025-09-01,P116,Headset,Electronics,Bengaluru WH,465,843,234,17,114.95
+2025-10-01,P116,Headset,Electronics,Bengaluru WH,413,968,234,17,149.55
+2025-11-01,P116,Headset,Electronics,Bengaluru WH,448,917,234,17,83.22
+2025-12-01,P116,Headset,Electronics,Bengaluru WH,431,857,234,17,135.65
+2026-01-01,P116,Headset,Electronics,Bengaluru WH,369,769,234,17,115.55
+2026-02-01,P116,Headset,Electronics,Bengaluru WH,335,692,234,17,185.99
+2026-03-01,P116,Headset,Electronics,Bengaluru WH,266,640,234,17,205.63
+2026-04-01,P116,Headset,Electronics,Bengaluru WH,270,598,234,17,195.53
+2026-05-01,P116,Headset,Electronics,Bengaluru WH,281,649,234,17,287.48
+2026-06-01,P116,Headset,Electronics,Bengaluru WH,322,696,234,17,77.61
+2026-07-01,P116,Headset,Electronics,Bengaluru WH,381,829,234,17,79.8
+2026-08-01,P116,Headset,Electronics,Bengaluru WH,435,918,234,17,246.5
+2026-09-01,P116,Headset,Electronics,Bengaluru WH,514,1029,234,17,155.71
+2026-10-01,P116,Headset,Electronics,Bengaluru WH,518,1012,234,17,145.09
+2026-11-01,P116,Headset,Electronics,Bengaluru WH,1030,513,234,17,152.04
+2024-12-01,P117,Whiteboard,Furniture,Mumbai WH,351,256,171,13,71.12
+2025-01-01,P117,Whiteboard,Furniture,Mumbai WH,297,250,171,13,10.19
+2025-02-01,P117,Whiteboard,Furniture,Mumbai WH,266,218,171,13,256.71
+2025-03-01,P117,Whiteboard,Furniture,Mumbai WH,268,174,171,13,84.42
+2025-04-01,P117,Whiteboard,Furniture,Mumbai WH,232,181,171,13,14.65
+2025-05-01,P117,Whiteboard,Furniture,Mumbai WH,260,181,171,13,226.29
+2025-06-01,P117,Whiteboard,Furniture,Mumbai WH,265,244,171,13,118.73
+2025-07-01,P117,Whiteboard,Furniture,Mumbai WH,344,247,171,13,97.49
+2025-08-01,P117,Whiteboard,Furniture,Mumbai WH,405,262,171,13,24.59
+2025-09-01,P117,Whiteboard,Furniture,Mumbai WH,359,364,171,13,26.27
+2025-10-01,P117,Whiteboard,Furniture,Mumbai WH,389,340,171,13,176.57
+2025-11-01,P117,Whiteboard,Furniture,Mumbai WH,442,294,171,13,60.64
+2025-12-01,P117,Whiteboard,Furniture,Mumbai WH,373,321,171,13,139.38
+2026-01-01,P117,Whiteboard,Furniture,Mumbai WH,341,284,171,13,144.48
+2026-02-01,P117,Whiteboard,Furniture,Mumbai WH,295,241,171,13,113.07
+2026-03-01,P117,Whiteboard,Furniture,Mumbai WH,265,226,171,13,254.56
+2026-04-01,P117,Whiteboard,Furniture,Mumbai WH,285,182,171,13,243.79
+2026-05-01,P117,Whiteboard,Furniture,Mumbai WH,272,226,171,13,66.02
+2026-06-01,P117,Whiteboard,Furniture,Mumbai WH,310,259,171,13,91.96
+2026-07-01,P117,Whiteboard,Furniture,Mumbai WH,337,313,171,13,24.69
+2026-08-01,P117,Whiteboard,Furniture,Mumbai WH,429,298,171,13,87.74
+2026-09-01,P117,Whiteboard,Furniture,Mumbai WH,489,324,171,13,73.25
+2026-10-01,P117,Whiteboard,Furniture,Mumbai WH,466,375,171,13,5.65
+2026-11-01,P117,Whiteboard,Furniture,Mumbai WH,474,334,171,13,168.82
+2024-12-01,P118,Notebook Pack,Stationery,Chennai WH,276,455,245,22,187.76
+2025-01-01,P118,Notebook Pack,Stationery,Chennai WH,258,393,245,22,281.67
+2025-02-01,P118,Notebook Pack,Stationery,Chennai WH,226,347,245,22,219.61
+2025-03-01,P118,Notebook Pack,Stationery,Chennai WH,204,312,245,22,76.52
+2025-04-01,P118,Notebook Pack,Stationery,Chennai WH,206,306,245,22,31.74
+2025-05-01,P118,Notebook Pack,Stationery,Chennai WH,213,308,245,22,104.71
+2025-06-01,P118,Notebook Pack,Stationery,Chennai WH,253,356,245,22,267.53
+2025-07-01,P118,Notebook Pack,Stationery,Chennai WH,297,402,245,22,200.34
+2025-08-01,P118,Notebook Pack,Stationery,Chennai WH,317,483,245,22,282.22
+2025-09-01,P118,Notebook Pack,Stationery,Chennai WH,322,564,245,22,285.0
+2025-10-01,P118,Notebook Pack,Stationery,Chennai WH,363,510,245,22,246.85
+2025-11-01,P118,Notebook Pack,Stationery,Chennai WH,371,528,245,22,141.5
+2025-12-01,P118,Notebook Pack,Stationery,Chennai WH,327,512,245,22,43.82
+2026-01-01,P118,Notebook Pack,Stationery,Chennai WH,294,455,245,22,28.55
+2026-02-01,P118,Notebook Pack,Stationery,Chennai WH,244,407,245,22,98.17
+2026-03-01,P118,Notebook Pack,Stationery,Chennai WH,234,364,245,22,55.41
+2026-04-01,P118,Notebook Pack,Stationery,Chennai WH,224,358,245,22,56.88
+2026-05-01,P118,Notebook Pack,Stationery,Chennai WH,221,379,245,22,201.19
+2026-06-01,P118,Notebook Pack,Stationery,Chennai WH,264,398,245,22,27.58
+2026-07-01,P118,Notebook Pack,Stationery,Chennai WH,325,471,245,22,244.25
+2026-08-01,P118,Notebook Pack,Stationery,Chennai WH,358,544,245,22,4.38
+2026-09-01,P118,Notebook Pack,Stationery,Chennai WH,371,587,245,22,278.18
+2026-10-01,P118,Notebook Pack,Stationery,Chennai WH,426,586,245,22,119.86
+2026-11-01,P118,Notebook Pack,Stationery,Chennai WH,401,565,245,22,144.99
+2024-12-01,P119,Ink Cartridge,Consumables,Bengaluru WH,442,499,295,20,88.87
+2025-01-01,P119,Ink Cartridge,Consumables,Bengaluru WH,317,577,295,20,122.3
+2025-02-01,P119,Ink Cartridge,Consumables,Bengaluru WH,267,493,295,20,203.47
+2025-03-01,P119,Ink Cartridge,Consumables,Bengaluru WH,234,448,295,20,149.38
+2025-04-01,P119,Ink Cartridge,Consumables,Bengaluru WH,283,373,295,20,278.16
+2025-05-01,P119,Ink Cartridge,Consumables,Bengaluru WH,258,460,295,20,70.61
+2025-06-01,P119,Ink Cartridge,Consumables,Bengaluru WH,316,506,295,20,266.08
+2025-07-01,P119,Ink Cartridge,Consumables,Bengaluru WH,377,564,295,20,165.27
+2025-08-01,P119,Ink Cartridge,Consumables,Bengaluru WH,445,607,295,20,241.69
+2025-09-01,P119,Ink Cartridge,Consumables,Bengaluru WH,476,671,295,20,176.31
+2025-10-01,P119,Ink Cartridge,Consumables,Bengaluru WH,422,768,295,20,262.1
+2025-11-01,P119,Ink Cartridge,Consumables,Bengaluru WH,427,727,295,20,204.85
+2025-12-01,P119,Ink Cartridge,Consumables,Bengaluru WH,420,673,295,20,198.28
+2026-01-01,P119,Ink Cartridge,Consumables,Bengaluru WH,402,574,295,20,298.39
+2026-02-01,P119,Ink Cartridge,Consumables,Bengaluru WH,319,542,295,20,46.21
+2026-03-01,P119,Ink Cartridge,Consumables,Bengaluru WH,297,475,295,20,9.84
+2026-04-01,P119,Ink Cartridge,Consumables,Bengaluru WH,323,439,295,20,215.23
+2026-05-01,P119,Ink Cartridge,Consumables,Bengaluru WH,314,470,295,20,140.18
+2026-06-01,P119,Ink Cartridge,Consumables,Bengaluru WH,335,561,295,20,223.34
+2026-07-01,P119,Ink Cartridge,Consumables,Bengaluru WH,430,619,295,20,247.96
+2026-08-01,P119,Ink Cartridge,Consumables,Bengaluru WH,474,668,295,20,95.13
+2026-09-01,P119,Ink Cartridge,Consumables,Bengaluru WH,508,736,295,20,228.55
+2026-10-01,P119,Ink Cartridge,Consumables,Bengaluru WH,522,818,295,20,129.52
+2026-11-01,P119,Ink Cartridge,Consumables,Bengaluru WH,512,775,295,20,272.1
+2024-12-01,P120,Desk Lamp,Furniture,Mumbai WH,186,425,165,20,48.03
+2025-01-01,P120,Desk Lamp,Furniture,Mumbai WH,206,319,165,20,115.76
+2025-02-01,P120,Desk Lamp,Furniture,Mumbai WH,169,308,165,20,240.33
+2025-03-01,P120,Desk Lamp,Furniture,Mumbai WH,141,291,165,20,66.46
+2025-04-01,P120,Desk Lamp,Furniture,Mumbai WH,157,272,165,20,60.35
+2025-05-01,P120,Desk Lamp,Furniture,Mumbai WH,152,277,165,20,75.28
+2025-06-01,P120,Desk Lamp,Furniture,Mumbai WH,173,313,165,20,32.15
+2025-07-01,P120,Desk Lamp,Furniture,Mumbai WH,197,382,165,20,71.92
+2025-08-01,P120,Desk Lamp,Furniture,Mumbai WH,249,394,165,20,74.0
+2025-09-01,P120,Desk Lamp,Furniture,Mumbai WH,246,452,165,20,36.87
+2025-10-01,P120,Desk Lamp,Furniture,Mumbai WH,268,445,165,20,140.34
+2025-11-01,P120,Desk Lamp,Furniture,Mumbai WH,243,481,165,20,234.23
+2025-12-01,P120,Desk Lamp,Furniture,Mumbai WH,268,403,165,20,140.81
+2026-01-01,P120,Desk Lamp,Furniture,Mumbai WH,228,378,165,20,245.43
+2026-02-01,P120,Desk Lamp,Furniture,Mumbai WH,173,345,165,20,159.3
+2026-03-01,P120,Desk Lamp,Furniture,Mumbai WH,175,302,165,20,279.37
+2026-04-01,P120,Desk Lamp,Furniture,Mumbai WH,188,266,165,20,41.56
+2026-05-01,P120,Desk Lamp,Furniture,Mumbai WH,179,314,165,20,44.98
+2026-06-01,P120,Desk Lamp,Furniture,Mumbai WH,187,382,165,20,21.42
+2026-07-01,P120,Desk Lamp,Furniture,Mumbai WH,244,401,165,20,228.59
+2026-08-01,P120,Desk Lamp,Furniture,Mumbai WH,244,466,165,20,215.86
+2026-09-01,P120,Desk Lamp,Furniture,Mumbai WH,295,486,165,20,267.27
+2026-10-01,P120,Desk Lamp,Furniture,Mumbai WH,304,501,165,20,256.99
+2026-11-01,P120,Desk Lamp,Furniture,Mumbai WH,309,486,165,20,157.75

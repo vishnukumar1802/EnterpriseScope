@@ -1,0 +1,41 @@
+{% load es_tags %}
+<div class="card-x h-100">
+  <div class="card-head">
+    <div class="kpi-icon tone-violet" style="width:34px;height:34px;font-size:15px"><i class="bi bi-cpu"></i></div>
+    <div><h3 class="card-title">How AI analysed this</h3><div class="card-sub">Automated pattern &amp; risk analysis · technical metrics available</div></div>
+    <div class="actions">
+      <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#modelDetailsCollapse" aria-expanded="false" aria-controls="modelDetailsCollapse">
+        Model details <i class="bi bi-chevron-down ms-1"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-2" style="font-size:13px">
+      This section summarises the statistical &amp; machine-learning checks behind the predictions and alerts above. Click <b>Model details</b> to inspect technical accuracy and algorithm metrics.
+    </p>
+    <div class="collapse" id="modelDetailsCollapse">
+      <div class="pt-2 border-top mt-2">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="pill"><i class="bi bi-diagram-3"></i>{{ model.name }}</span>
+          <span class="text-muted" style="font-size:12px">{{ model.task }} · train {{ model.trained_on }} · test {{ model.tested_on }}</span>
+        </div>
+        <div class="row g-2">
+          {% for k, v in model.metrics.items %}{% if v is not None %}
+          <div class="col-6">
+            <div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)">
+              <div class="text-muted" style="font-size:11.5px">{{ k|metric_label }}</div>
+              <div class="fw-bold" style="font-size:17px">{% if "units" in k %}{{ v }} units{% elif k == "mape" or k == "anomaly_rate" or k == "forecast_accuracy" or k == "accuracy" or k == "precision" or k == "recall" %}{{ v|pct100 }}{% else %}{{ v }}{% endif %}</div>
+            </div>
+          </div>
+          {% endif %}{% endfor %}
+        </div>
+        {% if model.comparison %}
+        <div class="small-caps mt-3 mb-2">Algorithm comparison (test set)</div>
+        <table class="table-x"><thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">F1</th><th class="num">ROC-AUC</th></tr></thead>
+          <tbody>{% for c in model.comparison %}<tr><td>{{ c.model }}{% if c.model == model.name %} <i class="bi bi-trophy-fill text-warning" title="Selected"></i>{% endif %}</td>
+            <td class="num">{{ c.accuracy|pct100 }}</td><td class="num">{{ c.f1 }}</td><td class="num">{{ c.roc_auc }}</td></tr>{% endfor %}</tbody></table>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

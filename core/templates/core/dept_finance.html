@@ -1,0 +1,115 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Finance Analysis{% endblock %}
+{% block page_title %}Finance Analysis{% endblock %}
+{% block page_sub %}Unusual expenses, expenditure forecast and budget overrun prediction{% endblock %}
+{% block content %}
+{% include "core/partials/dept_top.html" %}
+{% if data %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-8"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Monthly expenditure &amp; forecast</h3><div class="card-sub">Actual spending, the AI's expected trend, and the next 3 months</div></div></div>
+    <div class="card-body"><div class="chart-box lg"><canvas id="fcChart"></canvas></div></div></div></div>
+  <div class="col-xl-4">{% include "core/partials/insights.html" with insights=data.insights techniques=meta.techniques %}</div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">Expense breakdown</h3></div>
+    <div class="card-body"><div class="chart-box"><canvas id="catChart"></canvas></div></div></div></div>
+  <div class="col-lg-8"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Budget vs forecast (next month)</h3><div class="card-sub">Departments whose predicted spending crosses their monthly budget</div></div></div>
+    <div class="card-body"><div class="chart-box"><canvas id="budgetChart"></canvas></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Anomaly detection</h3><div class="card-sub">Every transaction over time - red triangles were flagged as unusual by AI</div></div></div>
+    <div class="card-body"><div class="chart-box"><canvas id="anomChart"></canvas></div></div></div></div>
+  <div class="col-lg-5">{% include "core/partials/model.html" with model=data.model %}</div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-7"><div class="card-x h-100">
+    <div class="card-head"><div><h3 class="card-title">Unusual transactions</h3><div class="card-sub">Flagged for verification · largest first</div></div>
+      <div class="actions"><a href="{% url 'report_export' 'finance' %}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>Export</a></div></div>
+    <div class="table-wrap scroll mt-3"><table class="table-x">
+      <thead><tr><th>Transaction</th><th>Date</th><th>Department</th><th>Category</th><th class="num">Amount</th><th class="num">vs usual</th></tr></thead>
+      <tbody>{% for t in data.table %}<tr><td class="fw-600 text-dark">{{ t.id }}</td><td class="text-nowrap">{{ t.date }}</td><td>{{ t.department }}</td><td>{{ t.category }}</td>
+        <td class="num fw-600 text-dark">{{ t.amount }}</td><td class="num"><span class="risk {% if t.times >= 5 %}risk-High{% else %}risk-Medium{% endif %}">{{ t.times }}×</span></td></tr>
+      {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No unusual transactions.</td></tr>{% endfor %}</tbody></table></div>
+  </div></div>
+  <div class="col-xl-5"><div class="card-x h-100">
+    <div class="card-head"><h3 class="card-title">Department budget outlook</h3></div>
+    <div class="table-wrap mt-3"><table class="table-x">
+      <thead><tr><th>Department</th><th class="num">Next month</th><th class="num">Budget</th><th>Usage</th></tr></thead>
+      <tbody>{% for b in data.budget_table %}<tr><td class="fw-600 text-dark">{{ b.department }}</td><td class="num">{{ b.next_fmt }}</td><td class="num">{{ b.budget_fmt }}</td>
+        <td class="text-nowrap">{% if b.usage is not None %}<span class="prob-bar"><span data-style-width="{% if b.usage > 100 %}100{% else %}{{ b.usage }}{% endif %}%" data-style-bg="{{ b.level|risk_color }}"></span></span>{{ b.usage }}%{% else %}<span class="risk risk-{{ b.level }}">{{ b.level }}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  </div></div>
+</div>
+<!-- ===================================================== BUDGET WHAT-IF -->
+<div class="card-x mb-3">
+  <div class="card-head">
+    <div class="kpi-icon tone-violet" style="width:34px;height:34px;font-size:15px"><i class="bi bi-sliders"></i></div>
+    <div><h3 class="card-title">Budget what-if</h3><div class="card-sub">Change each department's planned spending and see next month's budget position instantly</div></div>
+    <div class="actions"><button type="button" class="btn btn-sm btn-light" id="budReset">Reset</button></div>
+  </div>
+  <div class="row g-3 card-body">
+    <div class="col-xl-8"><div class="table-wrap"><table class="table-x">
+      <thead><tr><th>Department</th><th class="num">AI forecast</th><th>Spending change</th><th class="num">New spend</th><th class="num">Budget</th><th>Status</th></tr></thead>
+      <tbody id="budRows"></tbody></table></div></div>
+    <div class="col-xl-4"><div class="row g-2 text-center">
+      <div class="col-6"><div class="p-3 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">Over budget</div><div class="fw-bold fs-4" id="budOver">—</div></div></div>
+      <div class="col-6"><div class="p-3 rounded-3" style="background:var(--green-soft);border:1px solid #bde9cb"><div class="text-muted" style="font-size:12px">Monthly saving</div><div class="fw-bold fs-4" id="budSave">—</div></div></div>
+      <div class="col-12"><p class="text-muted mb-0 mt-2" style="font-size:12.5px" id="budNote">Move a slider to cut (left) or raise (right) a department's spending.</p></div>
+    </div></div>
+  </div>
+</div>
+{% include "core/partials/dept_alerts.html" %}
+{{ data.charts|json_script:"charts" }}
+{{ data.budget_table|json_script:"budgetData" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const c = ES.data("charts");
+  if (c) {
+    ES.forecast("fcChart", c.forecast, "inr", "Expenditure");
+    ES.donut("catChart", c.category.labels, c.category.values, null, "inr");
+    ES.bar("budgetChart", c.budget.labels, [
+      { label: "Forecast spend", data: c.budget.next, backgroundColor: c.budget.next.map((v, i) => v > c.budget.budget[i] && c.budget.budget[i] ? ES.C.red : ES.C.blue) },
+      { label: "Monthly budget", data: c.budget.budget, color: "#cbd5e1" }], "inr");
+    ES.scatter("anomChart", c.scatter.normal, c.scatter.anomaly);
+  }
+
+  // ---------------- budget what-if (pure arithmetic on the AI forecast)
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const bud = (ES.data("budgetData") || []).filter(b => b.budget);
+  const tb = document.getElementById("budRows");
+  const status = (u) => u > 100 ? ["High", "Over budget"] : u > 90 ? ["Medium", "Near limit"] : ["Low", "Within budget"];
+  tb.innerHTML = bud.map((b, i) => `<tr>
+      <td class="fw-600 text-dark">${esc(b.department)}</td><td class="num">${ES.fmt.inr(b.next)}</td>
+      <td style="min-width:120px"><input type="range" class="form-range js-bud" data-i="${i}" min="-30" max="20" step="1" value="0" aria-label="Spending change for ${esc(b.department)}"><span class="text-muted" style="font-size:12px" id="budPct${i}">0%</span></td>
+      <td class="num fw-600" id="budNew${i}"></td><td class="num">${ES.fmt.inr(b.budget)}</td><td id="budSt${i}"></td></tr>`).join("");
+  function recalc() {
+    let over = 0, saved = 0, overBefore = 0;
+    bud.forEach((b, i) => {
+      const pct = +document.querySelector(`.js-bud[data-i="${i}"]`).value;
+      const spend = b.next * (1 + pct / 100), usage = spend / b.budget * 100;
+      const [lvl, txt] = status(usage);
+      document.getElementById("budPct" + i).textContent = (pct > 0 ? "+" : "") + pct + "%";
+      document.getElementById("budNew" + i).textContent = ES.fmt.inr(spend);
+      document.getElementById("budSt" + i).innerHTML = `<span class="risk risk-${lvl}">${txt} · ${usage.toFixed(0)}%</span>`;
+      if (usage > 100) over++;
+      if (b.next / b.budget > 1) overBefore++;
+      saved += b.next - spend;
+    });
+    document.getElementById("budOver").textContent = `${overBefore} → ${over}`;
+    document.getElementById("budSave").textContent = (saved >= 0 ? "" : "-") + ES.fmt.inr(Math.abs(saved));
+    document.getElementById("budNote").textContent = over === 0
+      ? "With these changes every department stays within its monthly budget."
+      : `${over} department(s) would still exceed the budget next month.`;
+  }
+  document.querySelectorAll(".js-bud").forEach(r => r.addEventListener("input", recalc));
+  document.getElementById("budReset").addEventListener("click", () => { document.querySelectorAll(".js-bud").forEach(r => r.value = 0); recalc(); });
+  recalc();
+</script>
+{% endblock %}

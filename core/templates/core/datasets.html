@@ -1,0 +1,76 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Datasets{% endblock %}
+{% block page_title %}Dataset Management{% endblock %}
+{% block page_sub %}Upload, view and manage the data EnterpriseScope analyses{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-xl-5">
+    <div class="card-x h-100">
+      <div class="card-head"><div class="kpi-icon tone-blue" style="width:34px;height:34px;font-size:15px"><i class="bi bi-cloud-upload"></i></div>
+        <div><h3 class="card-title">Upload a dataset</h3><div class="card-sub">CSV or Excel · it is cleaned and analysed automatically</div></div></div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" id="uploadForm">{% csrf_token %}
+          <div class="mb-3"><label class="form-label" for="{{ form.department.id_for_label }}">Department</label>{{ form.department }}</div>
+          <div class="mb-3"><label class="form-label" for="{{ form.name.id_for_label }}">Dataset name</label>{{ form.name }}
+            {% for e in form.name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}</div>
+          <div class="mb-3 dropzone"><i class="bi bi-file-earmark-spreadsheet fs-3 text-primary"></i>
+            <div class="fw-600 mt-1 mb-2">Choose a .csv or .xlsx file</div>{{ form.file }}
+            {% for e in form.file.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}</div>
+          <button class="btn btn-primary w-100" id="uploadBtn"><i class="bi bi-stars me-1"></i>Upload &amp; analyse</button>
+          <div class="text-muted text-center mt-2 d-none" id="busy" style="font-size:12.5px"><span class="spinner-border spinner-border-sm me-1"></span>Cleaning data and running AI models… this can take a few seconds.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="card-x h-100">
+      <div class="card-head"><div><h3 class="card-title">Required format</h3><div class="card-sub">Column names are matched automatically (e.g. “Salary” → MonthlyIncome). Download a template to see an example.</div></div></div>
+      <div class="card-body">
+        <div class="row g-2">
+          {% for s in schemas %}
+          <div class="col-md-6"><div class="p-3 rounded-3 h-100" style="border:1px solid var(--border);background:var(--surface-2)">
+            <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-{{ s.icon }} text-primary"></i><span class="fw-600">{{ s.short }}</span>
+              <a href="{% url 'sample_template' s.key %}" class="ms-auto" style="font-size:12.5px"><i class="bi bi-download me-1"></i>Template</a></div>
+            <div style="font-size:12px" class="mb-1"><span class="text-muted">Required:</span> {% for c in s.required %}<code class="text-dark">{{ c }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+            <div style="font-size:12px"><span class="text-muted">Optional:</span> {{ s.optional|join:", " }}</div>
+          </div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card-x">
+  <div class="card-head"><div><h3 class="card-title">All datasets</h3><div class="card-sub">The <b>active</b> dataset of each department is the one shown on its analysis page</div></div></div>
+  <div class="table-wrap mt-3">
+    <table class="table-x">
+      <thead><tr><th>Name</th><th>Department</th><th>Status</th><th class="num">Clean rows</th><th>Data quality</th><th>Uploaded</th><th>By</th><th></th></tr></thead>
+      <tbody>
+        {% for ds in datasets %}
+        <tr>
+          <td><a href="{% url 'dataset_detail' ds.pk %}" class="fw-600">{{ ds.name }}</a>
+            {% if ds.is_active %}<span class="pill ms-1" style="background:var(--primary-soft);color:var(--primary);border-color:#cfdcfb">active</span>{% endif %}
+            {% if ds.is_sample %}<span class="pill ms-1">sample</span>{% endif %}</td>
+          <td>{{ ds.get_department_display }}</td>
+          <td>{% if ds.status == "analysed" %}<span class="risk risk-Low">Analysed</span>{% elif ds.status == "failed" %}<span class="risk risk-High">Failed</span>{% else %}<span class="risk risk-Medium">Processing</span>{% endif %}</td>
+          <td class="num">{{ ds.rows|default:"—" }}</td>
+          <td>{% with q=ds.report.quality %}{% if q %}<span class="risk {% if q.score >= 90 %}risk-Low{% elif q.score >= 60 %}risk-Medium{% else %}risk-High{% endif %}">{{ q.score }}/100 · {{ q.grade }}</span>{% else %}<span class="text-muted">—</span>{% endif %}{% endwith %}</td>
+          <td class="text-muted text-nowrap">{{ ds.uploaded_at|date:"d M Y, H:i" }}</td>
+          <td class="text-muted">{{ ds.uploaded_by.username|default:"system" }}</td>
+          <td class="text-end"><a href="{% url 'dataset_detail' ds.pk %}" class="btn btn-sm btn-light">Open</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No datasets yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById("uploadForm").addEventListener("submit", () => {
+    document.getElementById("uploadBtn").disabled = true;
+    document.getElementById("busy").classList.remove("d-none");
+  });
+</script>
+{% endblock %}

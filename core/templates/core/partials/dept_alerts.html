@@ -1,0 +1,21 @@
+{% load es_tags %}
+<div class="card-x">
+  <div class="card-head">
+    <h3 class="card-title">Risk alerts</h3><span class="pill">{{ dept_alerts|length }} open</span>
+    <div class="actions"><a href="{% url 'alerts' %}?dept={{ dept }}" class="btn btn-sm btn-light">View all</a></div>
+  </div>
+  <div class="mt-2">
+    {% for a in dept_alerts|slice:":6" %}
+      <div class="alert-row">
+        <div class="alert-icon tone-{{ a.level|risk_tone }}"><i class="bi bi-{{ a.level|risk_icon }}"></i></div>
+        <div class="flex-grow-1">
+          <div class="d-flex gap-2 align-items-center flex-wrap"><span class="alert-title">{{ a.title }}</span><span class="risk risk-{{ a.level }}">{{ a.level }}</span></div>
+          <div class="alert-msg">{{ a.message }}</div>
+          <div class="alert-meta"><span><i class="bi bi-cpu me-1"></i>{{ a.evidence }}</span></div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="p-4 text-center text-muted"><i class="bi bi-check2-circle fs-4 d-block mb-1 text-success"></i>No open alerts.</div>
+    {% endfor %}
+  </div>
+</div>

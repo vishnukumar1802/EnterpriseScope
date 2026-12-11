@@ -1,0 +1,238 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}HR Analysis{% endblock %}
+{% block page_title %}HR Analysis{% endblock %}
+{% block page_sub %}Employee attrition patterns and AI prediction of who may leave{% endblock %}
+{% block content %}
+{% include "core/partials/dept_top.html" %}
+{% if data %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-4">
+    <div class="card-x h-100"><div class="card-head"><div><h3 class="card-title">Predicted attrition</h3><div class="card-sub">Current employees, AI probability ≥ 50%</div></div></div>
+      <div class="card-body">
+        <div class="d-flex justify-content-around text-center mb-2">
+          <div><div class="text-muted" style="font-size:12px">Yes</div><div class="fs-3 fw-bold" style="color:var(--red)">{{ data.charts.predicted.values.0 }}%</div></div>
+          <div><div class="text-muted" style="font-size:12px">No</div><div class="fs-3 fw-bold" style="color:var(--blue)">{{ data.charts.predicted.values.1 }}%</div></div>
+        </div>
+        <div class="chart-box sm"><canvas id="riskDonut"></canvas></div>
+      </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-x h-100"><div class="card-head"><div><h3 class="card-title">Attrition by department</h3><div class="card-sub">Historical % of employees who left</div></div></div>
+      <div class="card-body"><div class="chart-box"><canvas id="deptChart"></canvas></div></div></div>
+  </div>
+  <div class="col-lg-4">{% include "core/partials/insights.html" with insights=data.insights techniques=meta.techniques %}</div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6 col-xl-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">By overtime</h3></div>
+    <div class="card-body"><div class="chart-box sm"><canvas id="otChart"></canvas></div></div></div></div>
+  <div class="col-md-6 col-xl-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">By job satisfaction <span class="text-muted fw-normal" style="font-size:12px">(1 = low, 4 = high)</span></h3></div>
+    <div class="card-body"><div class="chart-box sm"><canvas id="satChart"></canvas></div></div></div></div>
+  <div class="col-md-12 col-xl-4"><div class="card-x h-100"><div class="card-head"><h3 class="card-title">By business travel</h3></div>
+    <div class="card-body"><div class="chart-box sm"><canvas id="travelChart"></canvas></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card-x h-100"><div class="card-head"><div><h3 class="card-title">Why employees leave</h3><div class="card-sub">Feature importance - how much each factor helps the AI predict attrition</div></div></div>
+    <div class="card-body"><div class="chart-box"><canvas id="impChart"></canvas></div></div></div></div>
+  <div class="col-lg-5">{% include "core/partials/model.html" with model=data.model %}</div>
+</div>
+
+<div class="card-x mb-3">
+  <div class="card-head"><div><h3 class="card-title">Employees at highest attrition risk</h3><div class="card-sub">Top 25 current employees by predicted probability of leaving</div></div>
+    <div class="actions"><a href="{% url 'report_export' 'hr' %}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>All predictions</a></div></div>
+  <div class="table-wrap scroll mt-3">
+    <table class="table-x">
+      <thead><tr><th>Employee</th><th>Department</th><th>Role</th><th class="num">Age</th><th>Overtime</th><th class="num">Satisfaction</th><th class="num">Income</th><th>Probability</th><th>Risk</th><th>Warning signs</th><th>Explain</th></tr></thead>
+      <tbody>{% for e in data.table %}
+        <tr><td class="fw-600 text-dark">#{{ e.id }}</td><td>{{ e.department }}</td><td>{{ e.role }}</td><td class="num">{{ e.age }}</td><td>{{ e.overtime }}</td>
+          <td class="num">{{ e.satisfaction }}/4</td><td class="num">{{ e.income }}</td>
+          <td class="text-nowrap"><span class="prob-bar"><span data-style-width="{{ e.prob }}%" data-style-bg="{{ e.level|risk_color }}"></span></span>{{ e.prob }}%</td>
+          <td><span class="risk risk-{{ e.level }}">{{ e.level }}</span></td>
+          <td>{% for r in e.reasons %}<span class="reason">{{ r }}</span>{% endfor %}</td>
+          <td class="text-nowrap">{% if e.why %}<button type="button" class="btn btn-sm btn-light js-why" data-idx="{{ forloop.counter0 }}"><i class="bi bi-question-circle me-1"></i>Why?</button>
+            <button type="button" class="btn btn-sm btn-light js-try" data-id="{{ e.id }}" title="Open in what-if simulator"><i class="bi bi-sliders"></i></button>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted" style="font-size:12px"><i class="bi bi-info-circle me-1"></i>Predictions are based on patterns in historical data. They show likelihood, not certainty, and should support a conversation, not replace one. Gender is not used as a model input.</p>
+
+{% if sim_fields %}
+<!-- ===================================================== WHAT-IF SIMULATOR -->
+<div class="card-x mb-3" id="whatif">
+  <div class="card-head flex-wrap">
+    <div class="kpi-icon tone-violet" style="width:34px;height:34px;font-size:15px"><i class="bi bi-sliders"></i></div>
+    <div><h3 class="card-title">What-if simulator</h3><div class="card-sub">Test a decision before taking it: the trained model re-scores the changed data instantly</div></div>
+    <div class="actions"><div class="tabs-x">
+      <a href="#" class="active js-tab" data-tab="emp">One employee</a><a href="#" class="js-tab" data-tab="policy">Company policy</a></div></div>
+  </div>
+  <div class="card-body">
+    <!-- one employee -->
+    <div data-pane="emp">
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <label class="form-label" for="simEmp">Employee</label>
+          <select id="simEmp" class="form-select mb-3">
+            {% for e in data.table %}<option value="{{ e.id }}">#{{ e.id }} · {{ e.department }} · {{ e.prob }}% risk</option>{% endfor %}
+          </select>
+          <div class="row g-2" id="simForm"></div>
+          <button type="button" class="btn btn-primary mt-3 w-100" id="simRun"><i class="bi bi-play-fill me-1"></i>Run what-if</button>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex align-items-center justify-content-around text-center p-3 rounded-3 mb-2" style="background:var(--surface-2);border:1px solid var(--border)">
+            <div><div class="text-muted" style="font-size:12px">Current risk</div><div class="fs-3 fw-bold" id="simBefore">—</div></div>
+            <i class="bi bi-arrow-right fs-4 text-muted"></i>
+            <div><div class="text-muted" style="font-size:12px">After changes</div><div class="fs-3 fw-bold" id="simAfter">—</div></div>
+            <div><div class="text-muted" style="font-size:12px">Change</div><div class="fs-3 fw-bold" id="simChange">—</div></div>
+          </div>
+          <div class="small-caps mb-1">Why (after changes)</div>
+          <div class="chart-box sm"><canvas id="simWhy"></canvas></div>
+          <p class="text-muted mb-0" style="font-size:12px" id="simNote">Change one or more values and press <b>Run what-if</b>.</p>
+        </div>
+      </div>
+    </div>
+    <!-- company policy -->
+    <div data-pane="policy" class="d-none">
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <label class="form-label" for="polOt">Remove overtime for <b id="polOtV">30</b>% of overtime workers</label>
+          <input type="range" class="form-range mb-3" id="polOt" min="0" max="100" step="10" value="30">
+          <label class="form-label" for="polHike">Extra salary hike: <b id="polHikeV">5</b>%</label>
+          <input type="range" class="form-range mb-3" id="polHike" min="0" max="15" step="1" value="5">
+          <label class="form-label" for="polSat">Improve job satisfaction by <b id="polSatV">1</b> level</label>
+          <input type="range" class="form-range mb-3" id="polSat" min="0" max="2" step="1" value="1">
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="polPromo" checked>
+            <label class="form-check-label" for="polPromo">Promote employees waiting 5+ years</label></div>
+          <button type="button" class="btn btn-primary w-100" id="polRun"><i class="bi bi-play-fill me-1"></i>Simulate policy</button>
+        </div>
+        <div class="col-lg-7" id="polOut"><p class="text-muted">Choose a policy and press <b>Simulate policy</b> to see how many resignations it could prevent.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- "Why?" explanation dialog -->
+<div class="modal fade" id="whyModal" tabindex="-1" aria-labelledby="whyTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content" style="border-radius:16px">
+    <div class="modal-header"><h5 class="modal-title fw-bold" id="whyTitle">Why is this employee at risk?</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <p class="mb-2" id="whySummary"></p>
+      <div class="chart-box"><canvas id="whyChart"></canvas></div>
+      <p class="text-muted mt-2 mb-0" style="font-size:12px">Explainable AI (SHAP): each bar shows how many percentage points a factor adds to (red) or removes from (green) this employee's risk compared with an average employee. These are the model's reasons, not proof of the employee's intentions.</p>
+    </div>
+  </div></div>
+</div>
+
+{% include "core/partials/dept_alerts.html" %}
+{{ data.charts|json_script:"charts" }}
+{{ data.table|json_script:"hrTable" }}
+{{ sim_fields|json_script:"simFields" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const c = ES.data("charts");
+  if (c) {
+    const p = c.patterns;
+    ES.donut("riskDonut", ["Low", "Medium", "High"], c.risk_levels, [ES.C.green, ES.C.amber, ES.C.red], "num", [c.risk_levels.reduce((a, b) => a + b, 0), "employees"]);
+    ES.bar("deptChart", p.department.labels, [{ label: "Attrition %", data: p.department.rates, color: ES.C.blue }], "pct", { horizontal: true, thick: 26 });
+    ES.bar("otChart", p.overtime.labels.map(l => "Overtime: " + l), [{ label: "Attrition %", data: p.overtime.rates, backgroundColor: [ES.C.red, ES.C.blue] }], "pct");
+    ES.bar("satChart", p.satisfaction.labels.slice().sort(), [{ label: "Attrition %", data: p.satisfaction.labels.map((l, i) => [l, p.satisfaction.rates[i]]).sort().map(x => x[1]), color: ES.C.violet }], "pct");
+    if (p.travel) ES.bar("travelChart", p.travel.labels.map(l => l.replace("_", " ")), [{ label: "Attrition %", data: p.travel.rates, color: "#0ea5e9" }], "pct");
+    ES.bar("impChart", c.importance.labels, [{ label: "Importance", data: c.importance.values, color: ES.C.blue }], "raw", { horizontal: true, thick: 18 });
+  }
+
+  // values come from uploaded files, so escape them before putting them into HTML
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  // ---------------- "Why?" buttons (explanations were computed during analysis)
+  const table = ES.data("hrTable") || [];
+  const whyModalEl = document.getElementById("whyModal");
+  const whyModal = whyModalEl ? new bootstrap.Modal(whyModalEl) : null;
+  let pendingWhy = null;
+  whyModalEl && whyModalEl.addEventListener("shown.bs.modal", () => { if (pendingWhy) ES.whyChart("whyChart", pendingWhy); });
+  document.querySelectorAll(".js-why").forEach(btn => btn.addEventListener("click", () => {
+    const e = table[+btn.dataset.idx];
+    pendingWhy = e.why;
+    document.getElementById("whyTitle").textContent = `Why is employee #${e.id} at ${e.prob}% risk?`;
+    const top = e.why.factors.filter(f => f.impact > 0).slice(0, 2).map(f => `${esc(f.feature.toLowerCase())} (${esc(f.value)})`).join(" and ");
+    document.getElementById("whySummary").innerHTML =
+      `An average employee has <b>${e.why.base}%</b> risk. For #${esc(e.id)} it is <b>${e.why.prob}%</b>` + (top ? `, mainly because of <b>${top}</b>.` : ".");
+    whyModal.show();
+  }));
+
+  // ---------------- what-if simulator
+  const fields = ES.data("simFields") || [];
+  const LABEL = { OverTime: "Overtime", BusinessTravel: "Business travel", JobSatisfaction: "Job satisfaction (1-4)",
+    EnvironmentSatisfaction: "Environment satisfaction (1-4)", WorkLifeBalance: "Work-life balance (1-4)", MonthlyIncome: "Monthly income",
+    PercentSalaryHike: "Salary hike %", YearsSinceLastPromotion: "Years since promotion", DistanceFromHome: "Distance from home" };
+  const levelColor = { High: ES.C.red, Medium: ES.C.amber, Low: ES.C.green };
+  const setRisk = (id, p, lvl) => { const n = document.getElementById(id); n.textContent = p + "%"; n.style.color = levelColor[lvl]; };
+  const form = document.getElementById("simForm");
+  async function loadEmployee(id) {
+    const e = await ES.get(`{% url 'api_hr_employee' 'EMP' %}`.replace("EMP", id));
+    if (e.error) { document.getElementById("simNote").textContent = e.error; return; }
+    form.innerHTML = fields.map(f => {
+      const v = e.values[f.key];
+      const input = f.type === "select"
+        ? `<select class="form-select form-select-sm" data-key="${f.key}">${f.options.map(o => `<option value="${esc(o)}" ${o == v ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+        : `<input type="number" class="form-control form-control-sm" data-key="${f.key}" value="${+v}" min="${+f.min}" max="${+f.max}" step="1">`;
+      return `<div class="col-6"><label class="form-label mb-1" style="font-size:12px">${LABEL[f.key] || f.key}</label>${input}</div>`;
+    }).join("");
+    setRisk("simBefore", e.prob, e.level);
+    document.getElementById("simAfter").textContent = "—"; document.getElementById("simChange").textContent = "—";
+    ES.whyChart("simWhy", e.why);
+    document.getElementById("simNote").textContent = `Employee #${e.id} (${e.department}). Change values and press Run what-if.`;
+  }
+  const sel = document.getElementById("simEmp");
+  if (sel) {
+    sel.addEventListener("change", () => loadEmployee(sel.value));
+    loadEmployee(sel.value);
+    document.getElementById("simRun").addEventListener("click", async () => {
+      const changes = {};
+      form.querySelectorAll("[data-key]").forEach(i => changes[i.dataset.key] = i.value);
+      const r = await ES.post("{% url 'api_hr_whatif' %}", { id: sel.value, changes });
+      if (r.error) { document.getElementById("simNote").textContent = r.error; return; }
+      setRisk("simBefore", r.before.prob, r.before.level); setRisk("simAfter", r.after.prob, r.after.level);
+      const ch = document.getElementById("simChange");
+      ch.textContent = (r.change > 0 ? "+" : "") + r.change + " pts"; ch.style.color = r.change <= 0 ? ES.C.green : ES.C.red;
+      ES.whyChart("simWhy", r.why);
+      document.getElementById("simNote").textContent = r.change < 0
+        ? `These changes would lower the risk by ${Math.abs(r.change)} percentage points (${r.before.level} → ${r.after.level}).`
+        : "These changes would not reduce this employee's risk. Try a different combination.";
+    });
+    document.querySelectorAll(".js-try").forEach(b => b.addEventListener("click", () => {
+      sel.value = b.dataset.id; loadEmployee(b.dataset.id);
+      document.querySelector('.js-tab[data-tab="emp"]').click();
+      document.getElementById("whatif").scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+  document.querySelectorAll(".js-tab").forEach(t => t.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    document.querySelectorAll(".js-tab").forEach(x => x.classList.toggle("active", x === t));
+    document.querySelectorAll("[data-pane]").forEach(p => p.classList.toggle("d-none", p.dataset.pane !== t.dataset.tab));
+  }));
+  [["polOt", "polOtV"], ["polHike", "polHikeV"], ["polSat", "polSatV"]].forEach(([i, o]) => {
+    const n = document.getElementById(i); n && n.addEventListener("input", () => document.getElementById(o).textContent = n.value);
+  });
+  const polRun = document.getElementById("polRun");
+  polRun && polRun.addEventListener("click", async () => {
+    const r = await ES.post("{% url 'api_hr_policy' %}", {
+      overtime_cut_pct: +document.getElementById("polOt").value, extra_hike_pct: +document.getElementById("polHike").value,
+      satisfaction_boost: +document.getElementById("polSat").value, promote_overdue: document.getElementById("polPromo").checked });
+    const rows = r.by_department.map(d => `<tr><td>${esc(d.department)}</td><td class="num">${d.employees}</td><td class="num">${d.before}</td><td class="num">${d.after}</td><td class="num fw-600" style="color:${ES.C.green}">-${d.saved}</td></tr>`).join("");
+    document.getElementById("polOut").innerHTML = `
+      <div class="row g-2 mb-3 text-center">
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">Expected leavers</div><div class="fw-bold fs-5">${r.before.expected_leavers} → ${r.after.expected_leavers}</div></div></div>
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--green-soft);border:1px solid #bde9cb"><div class="text-muted" style="font-size:12px">Resignations prevented</div><div class="fw-bold fs-5" style="color:${ES.C.green}">${r.saved}</div></div></div>
+        <div class="col-4"><div class="p-2 rounded-3" style="background:var(--surface-2);border:1px solid var(--border)"><div class="text-muted" style="font-size:12px">High-risk employees</div><div class="fw-bold fs-5">${r.before.high} → ${r.after.high}</div></div></div>
+      </div>
+      <ul class="mb-3" style="font-size:13px">${r.actions.map(a => `<li>${a}</li>`).join("")}</ul>
+      <table class="table-x"><thead><tr><th>Department</th><th class="num">Employees</th><th class="num">Leavers before</th><th class="num">After</th><th class="num">Prevented</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="text-muted mt-2 mb-0" style="font-size:12px">Expected leavers = sum of every current employee's predicted probability of leaving (${r.employees} employees).</p>`;
+  });
+</script>
+{% endblock %}

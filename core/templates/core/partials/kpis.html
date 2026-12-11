@@ -1,0 +1,14 @@
+<div class="row g-3 mb-3">
+  {% for k in kpis %}
+  <div class="col-sm-6 col-xl-3">
+    <div class="card-x kpi">
+      <div class="kpi-icon tone-{{ k.tone }}"><i class="bi bi-{{ k.icon }}"></i></div>
+      <div class="min-w-0">
+        <div class="kpi-label">{{ k.label }}</div>
+        <div class="kpi-value">{{ k.value }}</div>
+        <div class="kpi-sub text-truncate">{{ k.sub }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

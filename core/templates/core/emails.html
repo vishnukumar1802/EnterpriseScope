@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}{% load es_tags %}
+{% block title %}Email Alerts{% endblock %}
+{% block page_title %}Email Alerts{% endblock %}
+{% block page_sub %}Automatic emails sent to the responsible people when High-risk alerts are found{% endblock %}
+{% block content %}
+<div class="card-x mb-3 p-3 d-flex gap-3 align-items-start">
+  {% if email_enabled %}
+    <div class="kpi-icon tone-green" style="width:38px;height:38px;font-size:16px"><i class="bi bi-send-check"></i></div>
+    <div style="font-size:13.5px"><b>Real email is ON.</b> Alerts are sent from <b>{{ sender }}</b> and also kept below.</div>
+  {% else %}
+    <div class="kpi-icon tone-amber" style="width:38px;height:38px;font-size:16px"><i class="bi bi-envelope-exclamation"></i></div>
+    <div style="font-size:13.5px"><b>Demo mode:</b> emails are prepared and saved here, but not sent.
+      To send real emails for free, set <code>ES_EMAIL_USER</code> (your Gmail address) and <code>ES_EMAIL_PASSWORD</code>
+      (a Gmail App Password) before starting the server. See README.md.</div>
+  {% endif %}
+</div>
+
+<div class="card-x">
+  <div class="card-head"><div><h3 class="card-title">Outbox</h3><div class="card-sub">{% if is_es_admin %}All alert emails{% else %}Alert emails addressed to you{% endif %} · newest first</div></div></div>
+  <div class="mt-2">
+    {% for e in emails %}
+    <div class="alert-row">
+      <div class="alert-icon tone-{% if e.status == 'sent' %}green{% elif e.status == 'failed' %}red{% else %}blue{% endif %}"><i class="bi bi-envelope"></i></div>
+      <div class="flex-grow-1 min-w-0">
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <span class="alert-title">{{ e.subject }}</span>
+          <span class="pill">{% if e.status == 'sent' %}<i class="bi bi-check2"></i>Sent{% elif e.status == 'failed' %}<i class="bi bi-x"></i>Failed{% else %}<i class="bi bi-inbox"></i>Saved{% endif %}</span>
+        </div>
+        <div class="alert-meta mt-1"><span><i class="bi bi-person me-1"></i>To: {{ e.to_email }}</span><span><i class="bi bi-building me-1"></i>{{ e.get_department_display }}</span>
+          <span><i class="bi bi-clock me-1"></i>{{ e.created_at|date:"d M Y, H:i" }}</span>{% if e.error %}<span class="text-danger">{{ e.error }}</span>{% endif %}</div>
+        <details class="mt-2"><summary class="text-primary" style="cursor:pointer;font-size:13px">Show email</summary>
+          <pre class="mt-2 p-3 rounded-3 mb-0" style="background:var(--surface-2);border:1px solid var(--border);white-space:pre-wrap;font-family:inherit;font-size:13px">{{ e.body }}</pre></details>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty"><div class="ic tone-green"><i class="bi bi-inbox"></i></div><div class="fw-600">No alert emails yet.</div>
+      <p class="text-muted mb-0">Emails are created when an analysis raises High-risk alerts for a department you can access.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
